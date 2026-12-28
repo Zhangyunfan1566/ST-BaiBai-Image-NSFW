@@ -90,7 +90,7 @@ export interface CharTagFloorDelta {
 }
 
 export const BBI_CHAR_EXTRA_KEY = 'bbiCharChanges';
-const META_KEY = 'baibai_image_char_tags';
+const META_KEY = 'baibai_image_nsfw_char_tags'; // 与「柏宝绘」隔离：否则两扩展共写同一份角色 tag 缓存
 const HISTORY_CAP = 50;
 
 interface CharTagStore {

@@ -25,7 +25,7 @@ import {
  * setGlobalCharTagSource 注入的只读 getter,不成模块环。
  */
 
-const GLOBAL_KEY = 'baibai_image_char_global';
+const GLOBAL_KEY = 'baibai_image_nsfw_char_global'; // 与「柏宝绘」隔离：全局角色库各存各的
 const GLOBAL_EVENT = 'st-baibai-image:char-global-changed';
 const SCHEMA_VERSION = 1;
 
