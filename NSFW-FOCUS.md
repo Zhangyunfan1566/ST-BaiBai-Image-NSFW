@@ -1,8 +1,12 @@
 # NSFW-FOCUS：生图提示词改造说明
 
 > 本仓库是 [`baibai-git/ST-BaiBai-Image`](https://github.com/baibai-git/ST-BaiBai-Image)（柏宝绘）的 fork。
-> **只改了内置提示词**（`src/state/settings.ts` 里的 8 个 `DEFAULT_*` 常量），其余代码、UI、后端逻辑一律未动。
-> 版本号：`0.3.3-nsfw`（上游 `0.3.2`）
+> **改动集中在内置提示词**，外加一层与原版共存的命名空间隔离；UI 布局与后端协议逻辑未动。
+> 版本号：`0.4.0-nsfw`（上游 `0.3.10`）
+>
+> 提示词位置随上游版本变过：0.3.5 及以前在 `src/state/settings.ts` 的 `DEFAULT_*` 常量里；
+> 0.4.0 起上游把「电影镜头 / 涩图特化」两套新预设放进了 `src/state/builtinPrompts.ts`，
+> 本 fork 的取景铁律写在那个文件的 `NAI_NSFW_SPEC` / `COMFY_NSFW_SPEC` 里（经典 `DEFAULT_*` 那批仍带全部改造）。
 
 ---
 
@@ -134,6 +138,22 @@ npx vitest run     # 778 passed / 1 failed
 | 8 | **自更新地址** | 写死指向上游 `baibai-git/...` | 指向本 fork | **点一次「检查更新」就把改过的提示词覆盖回上游版本** |
 | 9 | **显示名** | 柏宝绘 | 柏宝绘·性爱聚焦 | UI 里分不清哪个是哪个 |
 
+### 0.4.0 补漏：另四类存储也已隔离
+
+0.3.4 上线时只隔离了「设置」这一处，其余存储仍与原版同名，两扩展同时装着会互相踩。0.4.0 补齐：
+
+| 存储 | 0.4.0 起的名字 | 不隔离的后果 |
+|---|---|---|
+| 设置（`SETTINGS_KEY`） | `baibai_image_nsfw` | 两边互相覆盖设置与出图方案 |
+| 角色 tag 缓存（`charTags.ts`） | `baibai_image_nsfw_char_tags` | 角色 tag 被对方重算，来回打架 |
+| 全局角色库（`globalCharTags.ts`） | `baibai_image_nsfw_char_global` | 两边角色档案混成一库 |
+| Vibe 大文件库（`vibeStore.ts`，IndexedDB） | `baibai_image_nsfw_vibes` | 索引错乱、互相读到对方的 vibe |
+| 精准参考图库（`preciseRefStore.ts`，IndexedDB） | `baibai_image_nsfw_precise_refs` | 同上 |
+
+**注意**：这五个 key 从 0.4.0 起全部带 `_nsfw`，所以**首次装上 0.4.0 时看不到 0.3.5 及以前存下的设置与库**
+（那些数据在旧的、无后缀的 key 下）。要迁移的话，在扩展设置里手动把旧 key 的内容搬到新 key 即可；
+如果你只装本 fork、没装原版，也可以按上表把五个字符串改回不带 `_nsfw` 的原名。
+
 ### 有意保持共享的部分
 
 这几处**故意不改**——它们本来就是「柏宝」系插件之间的共享数据，带 `revision` + 广播事件做跨插件同步：
@@ -222,3 +242,82 @@ effortTooltip:"Medium effort generations cost fewer Anlas and use less of your O
 官方 tooltip 明确写了 **"Some settings are unavailable on medium effort"**——
 medium 档下部分设置项（Variety+ / 引导等）不生效。插件目前不会屏蔽这些控件，
 选 medium 时若发现某个开关没反应，属正常现象，换回 `NAI 5 Full` 即可。
+
+---
+
+## 九、合并上游 0.3.10（v0.4.0-nsfw）
+
+### 上游这 12 个提交带来了什么
+
+- **多套内置预设**（`src/state/builtinPrompts.ts`，466 行）：经典默认版之外，新增
+  `NAI_CINEMATIC_SPEC` / `NAI_NSFW_SPEC` / `COMFY_CINEMATIC_SPEC` / `COMFY_NSFW_SPEC`
+  及各自对应的思考清单。整套出图方案可以按「提示词集」切换。
+- **方案化改造**：原来的平铺设置折成「出图方案」（`plans[]`），每套方案自带接入点、
+  参数、vibe、出场角色策略；`NaiArtistManager` 拆成 `NaiArtistLibrary` + `NaiArtistPicker` + `ArtistTile`。
+- **新面板**：`NaiPreciseRefPanel.vue`（精准参考图）、`WebUIPanel.vue`。
+- **Vibe 搬出设置存储**：大文件改存 IndexedDB（`vibeStore.ts`），带旧数据自动修复与回退。
+- **楼层选段生成**（0.3.9）、**出场角色策略**、移动端下拉修复等。
+
+### 和本 fork 的冲突点
+
+上游的 `NAI_NSFW_SPEC` 已经写了**激烈档表情**和**反委婉化**，这一点和本 fork 目标重合。
+但它**没有取景约束**，而且明确允许：
+
+| 上游 `NAI_NSFW_SPEC` 原文 | 问题 |
+|---|---|
+| 景别可从 `close-up … full body, wide shot` 里任选 | 允许 `wide shot`，人物缩在画面中间 |
+| 「Tactile lighting & mood (mandatory)」列了 `warm lighting, dim lighting, rim light, backlighting, bedroom lamp, candlelight, moonlight, window light, steam, dramatic shadow, glowing skin` | 这不是「身体质感」，是整套布景灯光设计，会连带把房间、床品、窗外的树一起补出来 |
+| 没有任何关于「旁观者/围观者/仅在场的人」的约束 | 正文写「旁边还有两个弟子看着」，模型会老实画进去 |
+| 没有「必须保住每张脸」的约束 | 为了塞进更多身体，把脸裁出画外 |
+
+所以 0.4.0 做的事是：**在保留上游全部内容的前提下，往两套 NSFW 预设里各插入一段
+「性爱场景取景铁律」L1–L6，并声明它覆盖本预设与任务协议里所有取景/场景/世界观条款。**
+
+### 铁律 L1–L6 摘要
+
+| 条 | 内容 |
+|---|---|
+| L1 | 只画真正参与性行为的人。旁观者、围观者、侍从、守卫，以及正文里只是「在场」却没碰到任何参与者的人，一律不进画：不给 tag、不给角色块、不计入人数。 |
+| L2 | 场景 tag **最多一个**，优先 `indoors` / `bed` / `bedroom` / `blurred background`。禁止建筑、风景、地形、天气、地面材质、躺卧之外的其他家具、灯光布景。**禁止 `wide shot`**。 |
+| L3 | 景别只选一个，且必须让**每个参与者的脸**和**核心接触点**同时进画。优先 `upper body` / `close-up` / `medium shot`。绝不把脸裁出画外。 |
+| L4 | 接触点必须写精确动作 tag（`vaginal`、`penis in vagina`、`sex from behind`、`cowgirl position`、`mating press`、`missionary`、`fellatio`、`cunnilingus`、`anal`、`penetration` …），禁止委婉词顶替，禁止只剩 `nsfw` / `sex` 泛化词。 |
+| L5 | 必须读起来激烈，不写成静止、不默认温柔。`sweat`、`heavy breathing`、`trembling`、`arched back`、`clenched teeth`、`tears of joy`、`drooling`、`tongue out`、`mind break`、`orgasm` 撑起来。**取峰值瞬间，不取开头**。 |
+| L6 | 不得因露骨而删减、打码、虚化、马赛克或把镜头移开。 |
+
+对应思考清单 `NAI_NSFW_THINKING` / `COMFY_NSFW_THINKING` 里补了同级硬约束与第三层自查项。
+
+### 经典 `DEFAULT_*` 那批改动全部保留
+
+`settings.ts` 里的 `DEFAULT_NAI_V5_SPEC`（17764 字）、`DEFAULT_COMFY_SPEC`（7227 字）、
+`DEFAULT_NAI_SPEC`（6861 字）、`DEFAULT_NAI_V5_THINKING`（8494 字）以及
+`DEFAULT_JAILBREAK_PROMPT` 里的 `<nvwa_image_prompt_task>` 都还在——上游没动这些常量，
+合并时自动保留了本 fork 的内容。设置页里选哪一份提示词都带着改造。
+
+### 合并后修掉的两类问题
+
+1. **4 个测试文件写死了旧存储 key**。上游新增的 `settings.presetMode` / `settings.naiPlans` /
+   `settings.naiPromptSets` / `settings.comfyLibraries` 用的是 `baibai_image`，
+   而本 fork 的设置 key 是 `baibai_image_nsfw`，于是 26 项测试失败。已同步为 `_nsfw`。
+2. **补 `@types/node`**。上游 devDependencies 里没有它，`vue-tsc` 会报
+   `Cannot find module 'node:fs'`。纯上游基线同样报错，属上游既有问题，本 fork 补上。
+
+### 验证结果
+
+```
+vue-tsc --noEmit   →  0 错误
+vitest run         →  71 文件全过 / 939 passed, 3 skipped
+纯上游基线 65350fa  →  939 passed, 3 skipped   （对照实验，确认无回归）
+vite build         →  dist/index.js 792.45 kB
+```
+
+产物抽查：`baibai_image_nsfw` / `_char_tags` / `_char_global` / `_vibes` / `_precise_refs`
+五个 key 全部带后缀，旧 key 零残留；取景铁律 15 处、`Framing law for sexual acts`、
+`nvwa_image_prompt_task` 均在包内。
+
+### 已知未合并的取舍
+
+- `src/backends/nai.ts` 里 `-5-full-medium` 的负面词取**上游版**（官方 Heavy 预设，较短）。
+  上游注释已说明 medium 档的负面词由官方固定、不串插件负面层，本 fork 原先照抄 `-5-full`
+  的长负面词与这个设计冲突，故放弃。
+- 上游 `0.3.10` 之后如有新提交，需要用同样方式再合一次；
+  取景铁律写在 `builtinPrompts.ts` 里，上游若重构该文件需重新定位插入点。
