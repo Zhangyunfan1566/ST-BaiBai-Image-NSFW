@@ -450,3 +450,61 @@ vite build           → dist/index.js 809.5 kB
 
 新增测试「asks the character profile to record detailed body type and honor the voluptuous keywords」
 断言这套文案确实进了发给模型的消息。
+
+---
+
+## 十二、体型词加 NAI 权重 `2::`（v0.4.3-nsfw）
+
+### 为什么改
+
+0.4.1 把丰满体型词加进规范后，AI 确实写了 `large breasts`、`thick thighs` 这些 tag，
+但出图效果不明显——普通权重的体型词在 NAI 的 tag 流里很容易被其他词稀释。
+
+### 改法
+
+在 NAI 四套规范（`DEFAULT_NAI_V5_SPEC`、`DEFAULT_NAI_SPEC`、`NAI_CINEMATIC_SPEC`、
+`NAI_NSFW_SPEC`）的「丰满体型」条款末尾加一段**强制权重**要求，统一写成：
+
+```
+NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight
+syntax at 2.0 — e.g. 2::large breasts, huge breasts, curvy, plump, wide hips,
+huge ass, thick thighs, long legs, mature female::. You may split it into two
+2::...:: groups (chest, then the rest). Use only the x::tag:: form;
+never write (tag:1.5) or any other weight form. All other tags (pose, expression,
+clothing, scene) stay at normal weight — never weight them too.
+```
+
+中文版（`DEFAULT_NAI_SPEC`）同义：
+
+```
+NovelAI 权重（强制）：这组体型 tag 必须用 NovelAI 的精确权重语法 2.0 包住，例如
+2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs,
+long legs, mature female::（也可以拆成胸一组、其余一组，每组各用 2::...::）。
+只能用 x::tag:: 写法，禁止 (tag:1.5) 这类写法。其他 tag（动作、表情、服装、场景）保持普通权重，不要加。
+```
+
+要点：
+
+| 规则 | 说明 |
+|---|---|
+| 权重值 | **2.0**（用户要求） |
+| 语法 | 只能用 `x::tag::`；禁止 `(tag:1.5)` |
+| 范围 | 只包体型那一组；动作、表情、服装、场景不得加权 |
+| 形态 | 一组或两组（胸 / 其余）都行，每组各自 `2::...::` |
+| 例外 | ComfyUI 不认 NAI 的 `x::tag::` 语法，那三套 ComfyUI 规范**没加**权重句 |
+
+思维链同步：NAI 的四条思维链（`DEFAULT_NAI_V5_THINKING`、`DEFAULT_NAI_THINKING`、
+`NAI_CINEMATIC_THINKING`、`NAI_NSFW_THINKING`）里「丰满体型」自查项末尾加上
+「NAI 里这组体型 tag 已用 2::…:: 权重包住，不是 (tag:1.5) 写法」。
+
+### 验证
+
+```
+npx vue-tsc --noEmit  →  0 错误
+npx vitest run        →  71 文件 / 942 passed, 3 skipped（新增权重断言测试）
+vite build            →  dist/index.js 808.5 kB
+```
+
+新增测试 `NAI 规范把丰满体型词包进 2:: 权重，ComfyUI 不用 NAI 权重语法`：
+断言 NAI 四套规范含 `2::large breasts` 示例与 `(tag:1.5)` 禁令，
+ComfyUI 三套规范不含 `2::`，NAI 四条思维链含 `2::…::` 自查。

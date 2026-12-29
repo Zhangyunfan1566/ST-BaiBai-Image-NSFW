@@ -952,6 +952,7 @@ NAI 对 danbooru 体系理解最好：人物多的画面务必写清数量 tag�
 - 腿：thick thighs、long legs、thigh focus；正文提到橘皮纹时加 cellulite。
 - 脸：mature female、mature eyes——脸在画内就写。
 同一个角色每张图只写一遍这组词；它们是固定体型，不是临时状态。
+NovelAI 权重（强制）：这组体型 tag 必须用 NovelAI 的精确权重语法 2.0 包住，例如 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::（也可以拆成胸一组、其余一组，每组各用 2::...::）。只能用 x::tag:: 写法，禁止 (tag:1.5) 这类写法。其他 tag（动作、表情、服装、场景）保持普通权重，不要加。
 
 画面补全（重要；性行为画面按上面的取景铁律执行，本节第 1、2 条对性行为画面不适用）：
 正文是小说，不是分镜脚本——它永远不会写镜头、光线、时代服饰这些「画出来才存在」的东西。
@@ -1155,7 +1156,7 @@ E. 选段
    - 每个同人角色的 tag 串里都有 B 段定下的 character name (copyright name) 身份 tag（人数/构图之后、普通外貌之前，不转义括号），原创角色没有被误加作品名。
    - 若本图是显式 NSFW 场景：实际可见的性器官、身体部位和接触关系都已用准确 tag 写明，没有只用 nsfw、nude、sex 这类泛化词一笔带过；非显式场景本项直接跳过。
    - 每个在场正式角色都能二选一：指出【角色固定外貌库】中的同名条目，或在 changes 中有 field:"new"；世界书里有详细设定不能代替建档。每条 field:"new" 建档的 hair 都同时带发色和长度/发型、eyes 都带瞳色。永久变化的 P编号合法，临时状态没被误写进 changes。
-   - 丰满体型：正文用丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大屁股、肉腿、大长腿这类词形容某位女性角色时，她的 tag 已按「丰满体型」补上胸（large breasts / huge breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes）；正文没有这些词时没有加。
+   - 丰满体型：正文用丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大屁股、肉腿、大长腿这类词形容某位女性角色时，她的 tag 已按「丰满体型」补上胸（large breasts / huge breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes）；正文没有这些词时没有加；NAI 里这组体型 tag 已用 2::…:: 权重包住，不是 (tag:1.5) 写法。
    - 张数在设定范围内；仅当下限为 0 且确实无可画时 images 才为空，且无论如何都保留应有的建档与 changes。`;
 
 /**
@@ -1255,7 +1256,7 @@ V5 的一张图 = 一个 Base 块 + 每个本图可见的个体角色各一块�
    - 若本图是显式 NSFW 场景：可见解剖部位都在所属角色的 tag 里、多人共担的性行为与整体接触在 Base，没有只写泛化 NSFW 词；非显式场景本项直接跳过。
    - 每个在场角色都能三选一：指出【角色固定外貌库】中的同名条目、在 changes 中有 field:"new"、或标为【一次性】（不建档不写 changes，入画时才在他自己的角色块里补外貌）；世界书里有详细设定不能代替建档。每条 field:"new" 建档的 hair 都同时带发色和长度/发型、eyes 都带瞳色。【一次性】角色没有被写进 changes——写进去就是错的。永久变化的 P编号合法，临时状态没被误写进 changes。
    - 画面遵守任务协议的出场角色策略并保持 E 段选定的主体和核心互动，没有为了减人数破坏核心互动，缺档未成为放弃画面或裁掉必要参与者的理由。取景框内每个完整可见的个体都有自己的角色块，入画的人群留在 Base；镜头外或仅局部出镜的人不写入 tag{{#nl}}/nl{{/nl}}/characters，Base 人数只计取景框内完整可见的人。
-   - 丰满体型：正文用丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大屁股、肉腿、大长腿这类词形容某位女性角色时，她的 tag 已按「丰满体型」补上胸（large breasts / huge breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes）；正文没有这些词时没有加。
+   - 丰满体型：正文用丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大屁股、肉腿、大长腿这类词形容某位女性角色时，她的 tag 已按「丰满体型」补上胸（large breasts / huge breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes）；正文没有这些词时没有加；NAI 里这组体型 tag 已用 2::…:: 权重包住，不是 (tag:1.5) 写法。
    - 张数在设定范围内；仅当下限为 0 且确实无可画时 images 才为空，且无论如何都保留应有的建档与 changes。`;
 
 /**
@@ -1316,6 +1317,7 @@ Add these danbooru tags to that character's own prompt (in a multi-character fra
 - Legs: thick thighs, long legs, thigh focus; cellulite when the text mentions it.
 - Face: mature female, mature eyes whenever the face is in frame.
 Write this set once per character per image; it is a fixed body type, not a temporary state.
+NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.0 — e.g. 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::. You may split it into two 2::...:: groups (chest, then the rest). Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too.
 
 Visual completion (important):
 The story text is prose, not a shot list. It will never state camera, lighting, or period costume — the things that only exist once something is drawn. Your job is not to transcribe the text but to complete it into a finished picture. Handle these four classes differently.
