@@ -15,6 +15,8 @@ import {
   BUILTIN_NAI_CINEMATIC_ID,
   BUILTIN_NAI_NSFW_ID,
   BUILTIN_NAI_PROMPT_SETS,
+  DEFAULT_COMFY_SPEC,
+  DEFAULT_NAI_SPEC,
   DEFAULT_NAI_V5_SPEC,
   DEFAULT_NAI_V5_THINKING,
   newComfyPromptSet,
@@ -1085,6 +1087,27 @@ describe('自然语言条件段 expandNlSections', () => {
     for (const text of texts) {
       expect(expandNlSections(text, nlOn)).not.toMatch(/\{\{[#^/]nl\}\}/);
     }
+  });
+
+  it('丰满体型关键词条款覆盖全部规范与思维链', () => {
+    // 漫画(MOSS)规范走自然语言 caption，不写 danbooru 标签，不在本条款适用范围。
+    const illustrationComfy = BUILTIN_COMFY_PROMPT_SETS.filter(set => set.kind !== 'comic');
+    const specs = [
+      DEFAULT_NAI_V5_SPEC,
+      DEFAULT_COMFY_SPEC,
+      DEFAULT_NAI_SPEC,
+      ...BUILTIN_NAI_PROMPT_SETS.map(set => set.spec),
+      ...illustrationComfy.map(set => set.spec),
+    ];
+    for (const text of specs) {
+      expect(text).toMatch(/丰满体型（关键词触发|Voluptuous body type \(keyword-triggered/);
+    }
+    const thinkings = [
+      DEFAULT_NAI_V5_THINKING,
+      ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking),
+      ...illustrationComfy.map(set => set.thinking),
+    ];
+    for (const text of thinkings) expect(text).toContain('丰满体型：');
   });
 });
 

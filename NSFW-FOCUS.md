@@ -321,3 +321,70 @@ vite build         →  dist/index.js 792.45 kB
   的长负面词与这个设计冲突，故放弃。
 - 上游 `0.3.10` 之后如有新提交，需要用同样方式再合一次；
   取景铁律写在 `builtinPrompts.ts` 里，上游若重构该文件需重新定位插入点。
+
+---
+
+## 十、丰满体型关键词触发（v0.4.1-nsfw）
+
+### 要解决的问题
+
+正文写「丰满」「熟女」「肉感」这类词时，AI 常常还是按默认的苗条少女体型画：
+胸小、腰细、腿细。这一节加了一条**关键词触发的丰满体型条款**，写进全部插画规范。
+
+### 触发关键词
+
+正文用下面任一词形容**某位女性角色**时，该角色按丰满成熟的女性体型画，不得按苗条、纤细、少女体型处理：
+
+> 丰满、丰腴、丰润、丰盈、肉感、肉乎乎、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、
+> 大胸、巨乳、爆乳、豪乳、大屁股、肥臀、肉臀、肉腿、大长腿、珠圆玉润、前凸后翘
+
+英文正文的对应词：voluptuous、curvy、plump、thicc、busty、mature、milf。
+
+**正文没有这些词时不要加**——这条只负责「有词才加」，不负责给所有女性增肥。
+
+### 触发的 tag 组
+
+加进该角色自己的 tag（多人画面绑定到具体角色，如 `huge ass on black hair girl`；不得写进 Base）：
+
+| 部位 | tag |
+|---|---|
+| 胸 | `large breasts`（默认）→ `huge breasts`（正文强调大）→ `gigantic breasts`（最夸张）；再按画面加 `cleavage`、`underboob`、`sideboob`、`nipples`、`areolae`、`breast focus` |
+| 腰腹 | `plump`、`curvy`、`belly`、`midriff`、`navel`；正文说腰腹有肉时加 `love handles`、`muffin top` |
+| 臀 | `wide hips`、`huge ass`、`hip focus`、`ass focus` |
+| 腿 | `thick thighs`、`long legs`、`thigh focus`；正文提到橘皮纹时加 `cellulite` |
+| 脸 | `mature female`、`mature eyes`（脸在画内才写） |
+
+这些词都是本地 Danbooru 词库里**真实存在**的标签（已逐个核对 postCount，
+`milf` / `voluptuous` / `chubby` / `big ass` 这些不存在或不是标签的都没用）。
+
+### 改在哪
+
+七套插画规范 + 七条思维链，统一插入（中文规范插中文块，英文规范插英文块）：
+
+| 文件 | 常量 |
+|---|---|
+| `src/state/settings.ts` | `DEFAULT_COMFY_SPEC`、`DEFAULT_NAI_SPEC`、`DEFAULT_NAI_V5_SPEC`、三条 `DEFAULT_*_THINKING` |
+| `src/state/builtinPrompts.ts` | `NAI_CINEMATIC_SPEC`、`NAI_NSFW_SPEC`、`COMFY_CINEMATIC_SPEC`、`COMFY_NSFW_SPEC`、四条内置思维链 |
+
+思维链里加的是第三层自查项（`丰满体型：…`），让模型落笔前核对一遍。
+
+**MOSS 漫画规范没加**：它走自然语言 caption 不写 danbooru 标签，这条规则不适用。
+测试里也把这套排除在外。
+
+### 验证
+
+```
+npx vue-tsc --noEmit  →  0 错误
+npx vitest run        →  71 文件 / 940 passed, 3 skipped（比上版多一条守护测试）
+vite build            →  dist/index.js 804.63 kB（比 792.45 kB 多 12.2 kB）
+```
+
+新增的守护测试在 `src/autoTag/prompt.test.ts`：
+`丰满体型关键词条款覆盖全部规范与思维链` —— 断言全部插画规范都含这条款、全部思维链都含自查项。
+
+### 留意
+
+- 条款是「按关键词字面触发」，不是语义判断。正文说「她身材很好」但没有这些词，
+  不会触发；正文写「成熟的语气」这种不是形容身材的用法，模型可能误触——
+  条款里写了「形容某位女性角色时」作为限定。
+- `成熟`、`母猪` 这类词覆盖面很宽，属于用户自己选择的口径。

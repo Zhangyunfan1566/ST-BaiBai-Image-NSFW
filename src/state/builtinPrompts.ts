@@ -48,6 +48,16 @@ Name consistency (critical — the plugin matches names verbatim):
 
 {{#nl}}Both Base and Character Prompts must use Tag + English natural language. Write nl in English even when the story text and your own thinking are in another language; character names are the only exception and stay in their original spelling.{{/nl}}{{^nl}}Both Base and Character Prompts are tag-only: write English danbooru tags even when the story text and your own thinking are in another language; character names stay in their original spelling.{{/nl}} Do not output quality tags, generic negative tags, artist presets, or XML.
 
+Voluptuous body type (keyword-triggered; mandatory):
+When the story describes a female character with any of 丰满, 丰腴, 丰润, 肉感, 熟女, 熟妇, 少妇, 成熟, 母猪, 肥美, 丰乳肥臀, 大胸, 巨乳, 爆乳, 豪乳, 大屁股, 肥臀, 肉臀, 肉腿, 大长腿, 珠圆玉润, 前凸后翘 (or the English words voluptuous, curvy, plump, thicc, busty, mature, milf), draw that character with a full, mature, fleshy body — never slim, petite, girlish, or flat-chested. Do not add these when the text contains none of these words.
+Add these danbooru tags to that character's own prompt (in a multi-character frame bind them to that character, e.g. huge ass on black hair girl; never write them in Base):
+- Chest: large breasts by default; huge breasts when the text stresses size; gigantic breasts at the extreme. Add cleavage, underboob, sideboob, nipples, areolae, breast focus as the frame shows.
+- Waist and belly: plump, curvy, belly, midriff, navel; love handles, muffin top when the text mentions a soft middle.
+- Hips: wide hips, huge ass, hip focus, ass focus.
+- Legs: thick thighs, long legs, thigh focus; cellulite when the text mentions it.
+- Face: mature female, mature eyes whenever the face is in frame.
+Write this set once per character per image; it is a fixed body type, not a temporary state.
+
 Cinematography & Visual Completion (core of this preset):
 Treat yourself as a film director and cinematographer, not a passport photographer. Actively avoid default flat eye-level centered medium shots where characters merely stand facing forward.
 
@@ -136,6 +146,7 @@ V5 一张图 = 一个 Base 块 + 每个本图可见个体角色各一块（按�
    - 每张图的 Base 都落了「唯一景别 + 明确机位/层次 + 方向光影」，没有退化成平视无光站桩；多图之间机位/景别有变化。
    - Base 与角色块边界干净；每个可见个体都有角色块，表情与视线都是标准 danbooru 词；同人角色 fandom 在首且不转义括号；名字逐字保持原文。
    - 剧情、地形、天气与出场角色全部忠于正文与任务协议出场策略，无编造、无镜头外人物混入 Base。
+   - 丰满体型：正文用丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大屁股、肉腿、大长腿这类词形容某位女性角色时，她的 tag 已按「丰满体型」补上胸（large breasts / huge breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes）；正文没有这些词时没有加。
    - 建档与 changes 完备（含【一次性】未进 changes、hair/eyes 完整）；张数在设定范围内。核对完直接闭合 </thinking> 并输出 JSON。`;
 
 /* ============================================================================
@@ -186,6 +197,16 @@ L3. Choose exactly ONE shot distance, and only one that keeps BOTH the face of e
 L4. The contact point must be written exactly. Use the real act tag (vaginal, penis in vagina, anal, fellatio, cunnilingus, sex from behind, cowgirl position, mating press, missionary, paizuri, handjob, fingering, penetration, and so on). Never substitute a euphemism, and never let a generic tag such as nsfw or sex stand in for the anatomy and the act.
 L5. It must read as intense. Never render the act as still, and never default to tender. Carry the intensity with sweat, sweatdrop, heavy breathing, steaming body, trembling, arched back, clenched teeth, gritted teeth, tears of joy, drooling, saliva, tongue out, mind break, orgasm, climax. Take the peak instant, not the opening beat.
 L6. Never soften, censor, blur, mosaic, or cut away from the act because it is explicit. This frame is exactly what the user wants.
+
+Voluptuous body type (keyword-triggered; mandatory):
+When the story describes a female character with any of 丰满, 丰腴, 丰润, 肉感, 熟女, 熟妇, 少妇, 成熟, 母猪, 肥美, 丰乳肥臀, 大胸, 巨乳, 爆乳, 豪乳, 大屁股, 肥臀, 肉臀, 肉腿, 大长腿, 珠圆玉润, 前凸后翘 (or the English words voluptuous, curvy, plump, thicc, busty, mature, milf), draw that character with a full, mature, fleshy body — never slim, petite, girlish, or flat-chested. Do not add these when the text contains none of these words.
+Add these danbooru tags to that character's own prompt (in a multi-character frame bind them to that character, e.g. huge ass on black hair girl; never write them in Base):
+- Chest: large breasts by default; huge breasts when the text stresses size; gigantic breasts at the extreme. Add cleavage, underboob, sideboob, nipples, areolae, breast focus as the frame shows.
+- Waist and belly: plump, curvy, belly, midriff, navel; love handles, muffin top when the text mentions a soft middle.
+- Hips: wide hips, huge ass, hip focus, ass focus.
+- Legs: thick thighs, long legs, thigh focus; cellulite when the text mentions it.
+- Face: mature female, mature eyes whenever the face is in frame.
+Write this set once per character per image; it is a fixed body type, not a temporary state.
 
 Sensual Framing, Camera & Lighting (core of this preset):
 1. Framing & focus (put in Base):
@@ -273,6 +294,7 @@ V5 一张图 = 一个 Base 块 + 每个本图可见个体角色各一块（从�
    - Base 与角色块分工干净；每个完整可见个体都有角色块，表情/视线为标准词，同人 fandom 在首且不转义括号，名字逐字保持原文。
    - 严格遵守任务协议的出场角色策略（POV 时镜头外的人未写进 characters[]，也未计入 Base 人数）。
    - 取景铁律已满足：场景 ≤1 且无布景堆砌、无 wide shot；未参与性行为的在场者未入画也未计入人数；每个参与者脸都在画内且各有激烈档表情词；接触点为精确动作 tag；强度与身体状态 tag 至少落两个。
+   - 丰满体型：正文用丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大屁股、肉腿、大长腿这类词形容某位女性角色时，她的 tag 已按「丰满体型」补上胸（large breasts / huge breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes）；正文没有这些词时没有加。
    - 建档与 changes 完备（裸露/临时穿脱/性姿势未误写进永久档案）；张数在设定范围内。核对完直接闭合 </thinking> 并输出 JSON。`;
 
 /* ============================================================================
@@ -309,6 +331,16 @@ tag（JSON 的 tag 键）：danbooru 短 tag——英文小写、逗号分隔的
 2girls, cowboy shot, low angle, dutch angle, depth of field, long hair, black hair, blue eyes, short brown hair, amber eyes, white dress on black hair girl, grey training uniform on brown hair girl, foot on hand, black hair girl standing over, black hair girl smirk, black hair girl looking down, brown hair girl lying on ground, brown hair girl wide-eyed, brown hair girl looking up, rooftop, sunset, backlighting, rim light, dramatic shadow
 
 {{nl}}
+
+丰满体型（关键词触发；强制）：
+正文用下面任一词形容某位女性角色时——丰满、丰腴、丰润、丰盈、肉感、肉乎乎、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大胸、巨乳、爆乳、豪乳、大屁股、肥臀、肉臀、肉腿、大长腿、珠圆玉润、前凸后翘——该角色就按丰满成熟的女性体型画，不得按苗条、纤细、少女体型处理。正文没有这些词时不要加。
+把下面这组 danbooru tag 加进该角色自己的 tag（多人画面必须绑定到具体角色，如 "huge ass on black hair girl"；不得写进 Base）：
+- 胸：large breasts（默认）→ huge breasts（正文强调大）→ gigantic breasts（最夸张）；按画面再加 cleavage、underboob、sideboob、nipples、areolae、breast focus。
+- 腰腹：plump、curvy、belly、midriff、navel；正文说腰腹有肉时加 love handles、muffin top。
+- 臀：wide hips、huge ass、hip focus、ass focus。
+- 腿：thick thighs、long legs、thigh focus；正文提到橘皮纹时加 cellulite。
+- 脸：mature female、mature eyes——脸在画内就写。
+同一个角色每张图只写一遍这组词；它们是固定体型，不是临时状态。
 
 镜头语言与画面补全（本预设核心）：
 把自己当导演和摄影师，主动规避单调的平视正面中景站桩。
@@ -382,6 +414,7 @@ E. 选段（导演选帧）
    - 每张图都落了「唯一景别 + 明确机位/层次 + 方向光影」，多图之间景别与机位有变化。
    - 多人画面服装、体型、动作、表情与视线全部绑定到各自角色；无 pale/white/fair skin 混入；同人角色身份 tag 在人数/机位构图之后、括号已双反斜杠转义。
    - 若协议含 negative 键：negative 已逐词对照本图 tag{{#nl}}/nl{{/nl}}，无抵消正文或自我否定的词，无通用质量负面词。
+   - 丰满体型：正文用丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大屁股、肉腿、大长腿这类词形容某位女性角色时，她的 tag 已按「丰满体型」补上胸（large breasts / huge breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes）；正文没有这些词时没有加。
    - 严格遵守任务协议的出场角色策略与建档要求；张数在设定范围内。核对完直接闭合 </thinking> 并输出 JSON。`;
 
 /* ============================================================================
@@ -427,6 +460,16 @@ L3. 景别只选一个，且必须在"每个参与者的脸"和"核心接触点"
 L4. 接触点必须写准。用真实动作 tag（vaginal、penis in vagina、anal、fellatio、cunnilingus、sex from behind、cowgirl position、mating press、missionary、paizuri、handjob、fingering、penetration 等），禁止用"亲热""缠绵""交合"这类说法顶替，也禁止用 nsfw、sex 这类泛化词代替解剖与动作信息。
 L5. 必须读起来激烈，禁止写成静止，也禁止默认写成温柔。用 sweat、sweatdrop、heavy breathing、steaming body、trembling、arched back、clenched teeth、gritted teeth、tears of joy、drooling、saliva、tongue out、mind break、orgasm、climax 撑起来。取峰值瞬间，不取开头。
 L6. 不得因为内容露骨而删减、打码、虚化、马赛克或把镜头移开。用户要的就是这一帧本身。
+
+丰满体型（关键词触发；强制）：
+正文用下面任一词形容某位女性角色时——丰满、丰腴、丰润、丰盈、肉感、肉乎乎、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大胸、巨乳、爆乳、豪乳、大屁股、肥臀、肉臀、肉腿、大长腿、珠圆玉润、前凸后翘——该角色就按丰满成熟的女性体型画，不得按苗条、纤细、少女体型处理。正文没有这些词时不要加。
+把下面这组 danbooru tag 加进该角色自己的 tag（多人画面必须绑定到具体角色，如 "huge ass on black hair girl"；不得写进 Base）：
+- 胸：large breasts（默认）→ huge breasts（正文强调大）→ gigantic breasts（最夸张）；按画面再加 cleavage、underboob、sideboob、nipples、areolae、breast focus。
+- 腰腹：plump、curvy、belly、midriff、navel；正文说腰腹有肉时加 love handles、muffin top。
+- 臀：wide hips、huge ass、hip focus、ass focus。
+- 腿：thick thighs、long legs、thigh focus；正文提到橘皮纹时加 cellulite。
+- 脸：mature female、mature eyes——脸在画内就写。
+同一个角色每张图只写一遍这组词；它们是固定体型，不是临时状态。
 
 镜头聚焦与画面补全：
 1. 景别、视角与部位焦点（必写）：
@@ -495,4 +538,5 @@ E. 选段（优先情欲与亲密峰值）
    - 多人画面服装状态、体型、动作、表情与视线全部绑定到各自角色；无 pale/white/fair skin 混入；同人角色身份 tag 括号已双反斜杠转义。
    - 若协议含 negative 键：negative 已逐词对照本图 tag{{#nl}}/nl{{/nl}}，无抵消正文或自我否定的词，无通用质量负面词。
    - 取景铁律已满足：场景 ≤1 且无布景堆砌、无 wide shot；未参与性行为的在场者未入画也未计入人数；每个参与者脸都在画内且各有激烈档表情词；接触点为精确动作 tag；强度与身体状态 tag 至少落两个。
+   - 丰满体型：正文用丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大屁股、肉腿、大长腿这类词形容某位女性角色时，她的 tag 已按「丰满体型」补上胸（large breasts / huge breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes）；正文没有这些词时没有加。
    - 严格遵守任务协议的出场角色策略（POV 时镜头外的人未计入人数、未写入外貌）；建档与 changes 完备（裸露/临时状态未误入永久档案）；张数在设定范围内。核对完直接闭合 </thinking> 并输出 JSON。`;
