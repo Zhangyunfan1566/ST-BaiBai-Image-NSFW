@@ -952,7 +952,7 @@ NAI 对 danbooru 体系理解最好：人物多的画面务必写清数量 tag�
 - 腿：thick thighs、long legs、thigh focus；正文提到橘皮纹时加 cellulite。
 - 脸：mature female、mature eyes——脸在画内就写。
 同一个角色每张图只写一遍这组词；它们是固定体型，不是临时状态。
-NovelAI 权重（强制）：这组体型 tag 必须用 NovelAI 的精确权重语法 2.0 包住，例如 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::（也可以拆成胸一组、其余一组，每组各用 2::...::）。只能用 x::tag:: 写法，禁止 (tag:1.5) 这类写法。其他 tag（动作、表情、服装、场景）保持普通权重，不要加。
+NovelAI 权重（强制）：这组体型 tag 必须用 NovelAI 的精确权重语法 2.0 包住，例如 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::（也可以拆成胸一组、其余一组，每组各用 2::...::）。只能用 x::tag:: 写法，禁止 (tag:1.5) 这类写法。其他 tag（动作、表情、服装、场景）保持普通权重，不要加。这条同样适用于从角色固定外貌库 body 字段抄来的体型词：用词照旧逐字照抄，但要一起用 2::...:: 包住。
 
 画面补全（重要；性行为画面按上面的取景铁律执行，本节第 1、2 条对性行为画面不适用）：
 正文是小说，不是分镜脚本——它永远不会写镜头、光线、时代服饰这些「画出来才存在」的东西。
@@ -1317,7 +1317,7 @@ Add these danbooru tags to that character's own prompt (in a multi-character fra
 - Legs: thick thighs, long legs, thigh focus; cellulite when the text mentions it.
 - Face: mature female, mature eyes whenever the face is in frame.
 Write this set once per character per image; it is a fixed body type, not a temporary state.
-NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.0 — e.g. 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::. You may split it into two 2::...:: groups (chest, then the rest). Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too.
+NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.0 — e.g. 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::. You may split it into two 2::...:: groups (chest, then the rest). Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too. This also applies to body-type tags copied from the library's body field: keep the wording verbatim, but wrap that group in 2::...:: as well.
 
 Visual completion (important):
 The story text is prose, not a shot list. It will never state camera, lighting, or period costume — the things that only exist once something is drawn. Your job is not to transcribe the text but to complete it into a finished picture. Handle these four classes differently.

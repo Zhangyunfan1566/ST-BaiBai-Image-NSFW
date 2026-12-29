@@ -57,7 +57,7 @@ Add these danbooru tags to that character's own prompt (in a multi-character fra
 - Legs: thick thighs, long legs, thigh focus; cellulite when the text mentions it.
 - Face: mature female, mature eyes whenever the face is in frame.
 Write this set once per character per image; it is a fixed body type, not a temporary state.
-NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.0 — e.g. 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::. You may split it into two 2::...:: groups (chest, then the rest). Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too.
+NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.0 — e.g. 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::. You may split it into two 2::...:: groups (chest, then the rest). Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too. This also applies to body-type tags copied from the library's body field: keep the wording verbatim, but wrap that group in 2::...:: as well.
 
 Cinematography & Visual Completion (core of this preset):
 Treat yourself as a film director and cinematographer, not a passport photographer. Actively avoid default flat eye-level centered medium shots where characters merely stand facing forward.
@@ -208,7 +208,7 @@ Add these danbooru tags to that character's own prompt (in a multi-character fra
 - Legs: thick thighs, long legs, thigh focus; cellulite when the text mentions it.
 - Face: mature female, mature eyes whenever the face is in frame.
 Write this set once per character per image; it is a fixed body type, not a temporary state.
-NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.0 — e.g. 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::. You may split it into two 2::...:: groups (chest, then the rest). Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too.
+NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.0 — e.g. 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::. You may split it into two 2::...:: groups (chest, then the rest). Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too. This also applies to body-type tags copied from the library's body field: keep the wording verbatim, but wrap that group in 2::...:: as well.
 
 Sensual Framing, Camera & Lighting (core of this preset):
 1. Framing & focus (put in Base):

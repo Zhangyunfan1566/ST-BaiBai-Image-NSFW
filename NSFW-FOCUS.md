@@ -508,3 +508,16 @@ vite build            →  dist/index.js 808.5 kB
 新增测试 `NAI 规范把丰满体型词包进 2:: 权重，ComfyUI 不用 NAI 权重语法`：
 断言 NAI 四套规范含 `2::large breasts` 示例与 `(tag:1.5)` 禁令，
 ComfyUI 三套规范不含 `2::`，NAI 四条思维链含 `2::…::` 自查。
+
+### 补充（0.4.4-nsfw）：从角色库抄来的体型词也套权重
+
+角色固定外貌库的 `body` 字段是原样照抄进角色 tag 的，跟「照抄不改写」的规则会和
+「体型词套 2::」打架。所以又补了一句：
+
+> This also applies to body-type tags copied from the library's body field:
+> keep the wording verbatim, but wrap that group in 2::...:: as well.
+> （中文版：这条同样适用于从角色固定外貌库 body 字段抄来的体型词：用词照旧逐字照抄，
+> 但要一起用 2::...:: 包住。）
+
+—— 词还是照抄，只是外面加了权重壳。这样从档案里带出来的 `large breasts, wide hips,
+thick thighs` 一样会被放大。
