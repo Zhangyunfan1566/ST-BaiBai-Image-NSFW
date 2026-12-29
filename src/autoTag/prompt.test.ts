@@ -815,6 +815,31 @@ describe('auto tag prompt', () => {
     expect(messages.some(m => m.content.includes('长期不变的身体特征'))).toBe(true);
   });
 
+  it('asks the character profile to record detailed body type and honor the voluptuous keywords', async () => {
+    const options: AutoTagSettings = {
+      enabled: true,
+      contextMessages: 2,
+      minImages: 0,
+      maxImages: 2,
+      retryCount: 1,
+      autoGenerate: true,
+      prompts: prompts(),
+    };
+    const messages = await buildAutoTagMessages(context(), 1, options, null);
+    const all = messages.map(m => m.content).join('\n');
+
+    // body 字段不能只写 petite/tall/slim，要按胸/腰腹/臀/腿/成熟度写细
+    expect(all).toContain('body（体型）要写细');
+    expect(all).toContain('large breasts / huge breasts / medium breasts / small breasts');
+    expect(all).toContain('wide hips / huge ass');
+    expect(all).toContain('thick thighs / long legs');
+    expect(all).toContain('mature female');
+    // 关键词触发：正文出现这些词时 body 必须按丰满体型记
+    expect(all).toContain('**关键词触发**');
+    expect(all).toContain('body 必须按丰满体型记录');
+    expect(all).toContain('不得留空，也不得只写 slim、petite');
+  });
+
   it('keeps first-appearance profiling enabled when BaiBai Book memory exists', async () => {
     const options: AutoTagSettings = {
       enabled: true,

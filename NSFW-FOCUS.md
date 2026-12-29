@@ -388,3 +388,65 @@ vite build            →  dist/index.js 804.63 kB（比 792.45 kB 多 12.2 kB�
   不会触发；正文写「成熟的语气」这种不是形容身材的用法，模型可能误触——
   条款里写了「形容某位女性角色时」作为限定。
 - `成熟`、`母猪` 这类词覆盖面很宽，属于用户自己选择的口径。
+
+---
+
+## 十一、角色记忆也记录丰满体型（v0.4.2-nsfw）
+
+### 角色记忆是什么
+
+柏宝绘的角色记忆 = **角色固定外貌库**（`src/state/charTags.ts`），每个角色 8 个字段：
+
+```
+fandom  sex  hair  eyes  skin  body  extra  outfit
+```
+
+建档是 AI 自动做的：读正文/设定，输出 `changes` 里的 `field:"new"` 条目，插件入库。
+它**不是靠关键词触发**的——没有「记住 XXX」这种开关，模型按提示词自由决定写什么。
+所以能调的是**提示词里的写法要求**，不是字段名。
+
+### 之前的问题
+
+`body` 字段在提示词里只有一句「body 填体型」，没有额外汇总里的要求，示例也停在
+`petite / tall / slim / small breasts`。所以 AI 建档时常常只写一个 `slim`，
+胸、腰腹、臀、腿的细节全丢了。
+
+### 这版补了什么
+
+三处：
+
+| 位置 | 改动 |
+|---|---|
+| `src/autoTag/prompt.ts`（建档规则 `profileRules`） | 新增 body 细化条款 + 关键词触发条款；永久变化示例补「永久体型变化如变丰满/变瘦」 |
+| `src/autoTag/charAnchors.ts`（中文外貌 → 结构化字段的转换提示词 `CONVERT_SPEC`） | body 示例改成整体胖瘦 + 胸/腰腹/臀/腿/成熟度；新增规则：描述提到这些维度就写，关键词触发必须写丰满体型 |
+| `src/pages/characters/index.vue`（角色库页面字段占位提示） | `body` 的示例从 `petite, small breasts` 改成 `curvy, large breasts, wide hips, thick thighs` |
+
+### 词表和 tag 组（和上一节一样）
+
+关键词：丰满、丰腴、丰润、丰盈、肉感、肉乎乎、熟女、熟妇、少妇、成熟、母猪、肥美、
+丰乳肥臀、大胸、巨乳、爆乳、豪乳、大屁股、肥臀、肉臀、肉腿、大长腿、珠圆玉润、前凸后翘
+
+触发后 body 必须写：`large breasts`（更夸张 `huge breasts` / `gigantic breasts`）+
+`curvy` / `plump` + `wide hips` / `huge ass` + `thick thighs` + `long legs` + `mature female`
+
+日常（无关键词）也要求 body 写细：胸、腰腹、臀、腿、成熟度，有就写、没提不脑补。
+
+### 怎么改关键词
+
+- 字段名不能加/删（`fandom/sex/hair/eyes/skin/body/extra/outfit` 是写死在
+  `CharTagField` 类型里的，改它需要动代码）
+- **内容随便改**：body 是自由文本，你手填什么它就存什么
+- **触发词**是提示词里的文字，在 `prompt.ts` 的 `profileRules` 与 `charAnchors.ts` 的
+  `CONVERT_SPEC` 里，想加/减词直接改这两处的词表即可
+- 想让模型少写/多写某个维度，也是改这两处
+
+### 验证
+
+```
+npx vue-tsc --noEmit → 0 错误
+npx vitest run       → 941 passed / 3 skipped
+vite build           → dist/index.js 809.5 kB
+```
+
+新增测试「asks the character profile to record detailed body type and honor the voluptuous keywords」
+断言这套文案确实进了发给模型的消息。
