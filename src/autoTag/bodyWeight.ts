@@ -47,6 +47,34 @@ export const BODY_WEIGHT_TAGS: readonly string[] = [
 
 const BODY_WEIGHT_TAG_SET = new Set(BODY_WEIGHT_TAGS);
 
+/** 女性角色识别：girl / 1girl / 2girls / woman / female（普通 tag 词边界） */
+const FEMALE_WORD_RE = /\b(?:\d*girls?|woman|women|female)\b/i;
+
+/**
+ * 「超级肥美」默认体型词：任何女性角色缺了就补。
+ * 与规范「超级肥美体型」条款一致的默认档（gigantic breasts 只在正文强调更大时由模型写）。
+ */
+export const SUPER_BODY_DEFAULT: readonly string[] = [
+  'huge breasts',
+  'curvy',
+  'plump',
+  'belly',
+  'wide hips',
+  'huge ass',
+  'thick thighs',
+  'long legs',
+  'mature female',
+];
+
+/** 女性角色 tag 补齐超级肥美体型词；非女性、已有全部词的不动。 */
+export function ensureSuperBody(tag: string): string {
+  if (!FEMALE_WORD_RE.test(tag)) return tag;
+  const lower = tag.toLowerCase();
+  const missing = SUPER_BODY_DEFAULT.filter(t => !lower.includes(t));
+  if (missing.length === 0) return tag;
+  return `${tag}, ${missing.join(', ')}`;
+}
+
 /** NAI 权重块：`2::a, b::` / `-1.5::c::` —— 已带权重的原样保留。 */
 const WEIGHT_BLOCK_RE = /-?\d*\.?\d+::[\s\S]*?::/g;
 const PH_OPEN = '\u0001';
@@ -100,12 +128,24 @@ export function applyBodyWeight(tag: string): string {
 }
 
 /** 对整份 ImagePlan 的每张图（含每个角色的 Character Prompt）做一次体型加权。 */
-export function applyBodyWeightToPlan(plan: Pick<ImagePlan, 'images'>): void {
+export function applyBodyWeightToPlan(
+  plan: Pick<ImagePlan, 'images'>,
+  naiCharPrompts = true,
+): void {
   for (const image of plan.images) {
     if (image.layout) continue; // 漫画走 layout，没有 tag 串
-    image.tag = applyBodyWeight(image.tag);
-    for (const character of image.characters) {
-      character.tag = applyBodyWeight(character.tag);
+    if (naiCharPrompts && image.characters.length > 0) {
+      // NAI V5：外貌必须写在角色块里，Base 只加权、不补词
+      for (const character of image.characters) {
+        character.tag = applyBodyWeight(ensureSuperBody(character.tag));
+      }
+      image.tag = applyBodyWeight(image.tag);
+    } else {
+      // 单串（NAI 4 / 无角色块）：在整条 tag 上补齐 + 加权
+      image.tag = applyBodyWeight(ensureSuperBody(image.tag));
+      for (const character of image.characters) {
+        character.tag = applyBodyWeight(ensureSuperBody(character.tag));
+      }
     }
   }
 }

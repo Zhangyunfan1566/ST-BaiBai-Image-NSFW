@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyBodyWeight, applyBodyWeightToPlan } from '@/autoTag/bodyWeight';
+import { applyBodyWeight, applyBodyWeightToPlan, ensureSuperBody } from '@/autoTag/bodyWeight';
 import type { ImagePlan } from '@/autoTag/protocol';
 
 describe('applyBodyWeight', () => {
@@ -47,11 +47,39 @@ describe('applyBodyWeightToPlan', () => {
   ];
   const plan: Pick<ImagePlan, 'images'> = { images };
 
-  it('主 tag 与角色 tag 都加权', () => {
-    applyBodyWeightToPlan(plan);
+  it('主 tag 只加权；角色 tag 补齐超级肥美词后再加权（NAI V5）', () => {
+    applyBodyWeightToPlan(plan, true);
     expect(plan.images[0].tag).toBe('1girl, 2::large breasts, wide hips::, smile');
     expect(plan.images[0].characters[0].tag).toBe(
-      'girl, 2::huge ass, thick thighs::, looking at viewer',
+      'girl, 2::huge ass, thick thighs::, looking at viewer, 2::huge breasts, curvy, plump, belly, wide hips, long legs, mature female::',
+    );
+  });
+
+  it('单串模式在整条 tag 上补齐超级肥美词并加权', () => {
+    const single: ImagePlan['images'] = [
+      {
+        position: 'P1',
+        sourceLine: 0,
+        tag: '1girl, long hair, smile',
+        nl: '',
+        negative: '',
+        size: 'portrait',
+        characters: [],
+      },
+    ];
+    applyBodyWeightToPlan({ images: single }, false);
+    expect(single[0].tag).toBe(
+      '1girl, long hair, smile, 2::huge breasts, curvy, plump, belly, wide hips, huge ass, thick thighs, long legs, mature female::',
+    );
+  });
+
+  it('男性角色不补超级肥美词', () => {
+    expect(ensureSuperBody('boy, short hair, smile')).toBe('boy, short hair, smile');
+  });
+
+  it('女性角色缺词时补齐，已有的不重复', () => {
+    expect(ensureSuperBody('girl, huge breasts, smile')).toBe(
+      'girl, huge breasts, smile, curvy, plump, belly, wide hips, huge ass, thick thighs, long legs, mature female',
     );
   });
 });

@@ -573,3 +573,42 @@ vite build            →  dist/index.js 810.2 kB
 
 新增 `src/autoTag/bodyWeight.test.ts`（7 项）：补权重、分组、已带权重不重复
 包裹、大小写、`small breasts` 不误伤、空串、整份 plan（主 tag + 角色 tag）。
+
+---
+
+## 十四、所有女性角色一律超级肥美（v0.4.6-nsfw）
+
+按用户要求，把原先「**关键词触发**的丰满体型」改成「**所有成年女性角色，无条件**超级肥美」，
+并把兜底从提示词一路做到代码层。
+
+### 提示词层（7 套规范 + 7 条思维链 + nvwa 破限词 + 角色记忆）
+
+| 位置 | 改法 |
+|---|---|
+| 7 套插画规范（3 默认 + 4 内置） | 「丰满体型（关键词触发）」整块换成「**超级肥美体型（所有成年女性角色，强制、无条件）**」：不管正文写没写身材，每位成年女性都必须 `huge breasts`（默认）/ `gigantic breasts`（更夸张时）+ `plump / curvy / belly` + `wide hips / huge ass` + `thick thighs / long legs` + `mature female`，不得写成苗条、平胸、细腿；男性、未成年角色不适用 |
+| 7 条思维链 | 自查句同步改为「画面里每位成年女性角色都按超级肥美体型写了…」，NAI 的四条仍带 `2::…::` 权重核对 |
+| `DEFAULT_JAILBREAK_PROMPT`（nvwa 破限词） | `<nvwa_image_prompt_task>` 里把「体型词必须 2:: 包住」改成「**每位成年女性角色一律按超级肥美体型写 + 整体 2::…:: 包住**」，仍保留「漏掉权重算输出未完成」 |
+| 角色记忆（`prompt.ts` 建档规则、`charAnchors.ts` 转换提示词） | `body` 字段不再靠关键词：**所有成年女性角色**都按超级肥美体型记录 |
+
+### 代码层兜底（`src/autoTag/bodyWeight.ts`）
+
+上一版只给「已经写出来的体型词」套 `2::`。这版再加一层：
+
+- 新增 `ensureSuperBody(tag)`：字符串里出现 `girl / 1girl / 2girls / woman / female` 等女性词，
+  就把缺失的超级肥美词**补齐**（`huge breasts, curvy, plump, belly, wide hips, huge ass,
+  thick thighs, long legs, mature female`）；男性角色不动。
+- `applyBodyWeightToPlan(plan, naiCharPrompts)`：
+  - NAI V5（有 characters[]）：角色块先 `ensureSuperBody` 再 `applyBodyWeight`；
+    Base 只加权不补词（外貌不进 Base）。
+  - 单串模式（NAI 4 / 无角色块）：整条 tag 补齐 + 加权。
+- 只在 NAI 后端调用（`settings.defaultBackend === 'nai'`），runner 解析完 plan 之后。
+
+### 验证
+
+```
+npx vue-tsc --noEmit  →  0 错误
+npx vitest run        →  72 文件 / 952 passed, 3 skipped
+vite build            →  dist/index.js 808.3 kB
+```
+
+`bodyWeight.test.ts` 从 7 项加到 10 项：新增「单串模式补齐+加权」「男性不补」「女性缺词补齐不重复」。

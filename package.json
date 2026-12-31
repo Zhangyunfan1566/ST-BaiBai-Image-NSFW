@@ -1,6 +1,6 @@
 {
   "name": "st-baibai-image",
-  "version": "0.4.5-nsfw",
+  "version": "0.4.6-nsfw",
   "private": true,
   "type": "module",
   "scripts": {

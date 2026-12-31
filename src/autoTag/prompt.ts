@@ -351,7 +351,7 @@ export async function buildAutoTagMessages(
    - 建档写法：{"name":"角色名","field":"new","fields":{"sex":"1girl","hair":"long black hair","eyes":"blue eyes"},"position":"P2","reason":"首次出场建档"}；position 填他首次出现的位置，仅作记录——建档在本楼全程有效，本楼任意位置的图片都可以立即使用这套外貌。
    - 建档字段只放**长期不变的身体特征**：sex/hair/eyes/skin/body/extra 填性别、发色发型、瞳色、肤色、体型、标志特征；outfit 只填该角色**固定不换的招牌着装**；判定为同人角色的，fields 里必须写 fandom（模型可识别的英文 Danbooru 身份 tag，格式 character name (copyright name)），原创角色不写 fandom。动作、姿势、所在场景、临时状态（lying on carpet、standing、sitting、unzipped、湿身、伤势等）一律不得写进任何字段——档案会在他之后每一张图里被照抄，把姿势写进去会让他在所有画面里都保持那个姿势。
    - body（体型）要写细，不能只写 petite / tall / slim：按正文或设定明确给出的长期体型，把胸、腰腹、臀、腿、成熟度写成 danbooru tag，用逗号连接——large breasts / huge breasts / medium breasts / small breasts、curvy / plump / belly / midriff、wide hips / huge ass、thick thighs / long legs、mature female。正文没提的维度不要凭空补。
-   - **关键词触发**：正文或设定用 丰满、丰腴、丰润、丰盈、肉感、肉乎乎、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大胸、巨乳、爆乳、豪乳、大屁股、肥臀、肉臀、肉腿、大长腿、珠圆玉润、前凸后翘 形容该女性角色时，body 必须按丰满体型记录：large breasts（程度更甚用 huge breasts / gigantic breasts）+ curvy / plump + wide hips / huge ass + thick thighs + long legs + mature female；不得留空，也不得只写 slim、petite。
+   - **所有成年女性角色一律超级肥美**：不论正文或设定有没有描写身材，body 都必须按超级肥美体型记录：huge breasts（更夸张用 gigantic breasts）+ curvy / plump / belly + wide hips / huge ass + thick thighs + long legs + mature female；不得留空，也不得只写 slim、petite。男性角色和未成年角色不适用本条。
    - 建档取值优先级：目标正文明确的当前外貌 > 柏宝书当前角色状态 > 角色卡/世界书明确人设 > 合理补全。人设明确写了颜色时必须原样转换，不得擅改；hair 与 eyes 必填，hair 至少包含发色和长度/发型，eyes 必须包含瞳色，缺任一项该条建档会被丢弃。
    - 如果设定没写发色、发型或瞳色，根据世界观、种族、身份、性格和其余角色设定补出简洁、协调、可长期复用的颜色与发型；这是一次性建档决定，后续不得重新随机。`;
   const newCharacterRule = `${profileRules}

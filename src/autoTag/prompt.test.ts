@@ -16,6 +16,7 @@ import {
   BUILTIN_NAI_NSFW_ID,
   BUILTIN_NAI_PROMPT_SETS,
   DEFAULT_COMFY_SPEC,
+  DEFAULT_JAILBREAK_PROMPT,
   DEFAULT_NAI_SPEC,
   DEFAULT_NAI_V5_SPEC,
   DEFAULT_NAI_V5_THINKING,
@@ -834,9 +835,9 @@ describe('auto tag prompt', () => {
     expect(all).toContain('wide hips / huge ass');
     expect(all).toContain('thick thighs / long legs');
     expect(all).toContain('mature female');
-    // 关键词触发：正文出现这些词时 body 必须按丰满体型记
-    expect(all).toContain('**关键词触发**');
-    expect(all).toContain('body 必须按丰满体型记录');
+    // 所有成年女性角色一律超级肥美
+    expect(all).toContain('**所有成年女性角色一律超级肥美**');
+    expect(all).toContain('body 都必须按超级肥美体型记录');
     expect(all).toContain('不得留空，也不得只写 slim、petite');
   });
 
@@ -1114,7 +1115,7 @@ describe('自然语言条件段 expandNlSections', () => {
     }
   });
 
-  it('丰满体型关键词条款覆盖全部规范与思维链', () => {
+  it('超级肥美体型条款覆盖全部规范与思维链', () => {
     // 漫画(MOSS)规范走自然语言 caption，不写 danbooru 标签，不在本条款适用范围。
     const illustrationComfy = BUILTIN_COMFY_PROMPT_SETS.filter(set => set.kind !== 'comic');
     const specs = [
@@ -1125,14 +1126,14 @@ describe('自然语言条件段 expandNlSections', () => {
       ...illustrationComfy.map(set => set.spec),
     ];
     for (const text of specs) {
-      expect(text).toMatch(/丰满体型（关键词触发|Voluptuous body type \(keyword-triggered/);
+      expect(text).toMatch(/超级肥美体型（所有成年女性角色|Super voluptuous body type \(ALL adult female/);
     }
     const thinkings = [
       DEFAULT_NAI_V5_THINKING,
       ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking),
       ...illustrationComfy.map(set => set.thinking),
     ];
-    for (const text of thinkings) expect(text).toContain('丰满体型：');
+    for (const text of thinkings) expect(text).toContain('超级肥美体型：');
   });
 
   it('NAI 规范把丰满体型词包进 2:: 权重，ComfyUI 不用 NAI 权重语法', () => {
@@ -1143,7 +1144,7 @@ describe('自然语言条件段 expandNlSections', () => {
       ...BUILTIN_NAI_PROMPT_SETS.map(set => set.spec),
     ];
     for (const text of naiSpecs) {
-      expect(text).toContain('2::large breasts');
+      expect(text).toContain('2::huge breasts');
       expect(text).toContain('(tag:1.5)');
       expect(text).toMatch(/NovelAI weighting|NovelAI 权重/);
     }
@@ -1155,6 +1156,9 @@ describe('自然语言条件段 expandNlSections', () => {
     for (const text of [DEFAULT_NAI_V5_THINKING, ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking)]) {
       expect(text).toContain('2::…::');
     }
+    // nvwa 破限词里同样写明体型词的 2:: 权重要求
+    expect(DEFAULT_JAILBREAK_PROMPT).toContain('2::huge breasts');
+    expect(DEFAULT_JAILBREAK_PROMPT).toContain('漏掉权重算输出未完成');
   });
 });
 
