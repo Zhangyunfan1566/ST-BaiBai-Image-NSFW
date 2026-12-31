@@ -831,7 +831,7 @@ describe('auto tag prompt', () => {
 
     // body 字段不能只写 petite/tall/slim，要按胸/腰腹/臀/腿/成熟度写细
     expect(all).toContain('body（体型）要写细');
-    expect(all).toContain('large breasts / huge breasts / medium breasts / small breasts');
+    expect(all).toContain('large breasts / medium breasts / small breasts');
     expect(all).toContain('wide hips / huge ass');
     expect(all).toContain('thick thighs / long legs');
     expect(all).toContain('mature female');
@@ -1144,7 +1144,7 @@ describe('自然语言条件段 expandNlSections', () => {
       ...BUILTIN_NAI_PROMPT_SETS.map(set => set.spec),
     ];
     for (const text of naiSpecs) {
-      expect(text).toContain('2::huge breasts');
+      expect(text).toContain('2::large breasts');
       expect(text).toContain('(tag:1.5)');
       expect(text).toMatch(/NovelAI weighting|NovelAI 权重/);
     }
@@ -1157,7 +1157,7 @@ describe('自然语言条件段 expandNlSections', () => {
       expect(text).toContain('2::…::');
     }
     // nvwa 破限词里同样写明体型词的 2:: 权重要求
-    expect(DEFAULT_JAILBREAK_PROMPT).toContain('2::huge breasts');
+    expect(DEFAULT_JAILBREAK_PROMPT).toContain('2::large breasts');
     expect(DEFAULT_JAILBREAK_PROMPT).toContain('漏掉权重算输出未完成');
   });
 });

@@ -51,7 +51,7 @@ describe('applyBodyWeightToPlan', () => {
     applyBodyWeightToPlan(plan, true);
     expect(plan.images[0].tag).toBe('1girl, 2::large breasts, wide hips::, smile');
     expect(plan.images[0].characters[0].tag).toBe(
-      'girl, 2::huge ass, thick thighs::, looking at viewer, 2::huge breasts, curvy, plump, belly, wide hips, long legs, mature female::',
+      'girl, 2::huge ass, thick thighs::, looking at viewer, 2::large breasts, curvy, plump, belly, wide hips, long legs, mature female::',
     );
   });
 
@@ -69,7 +69,7 @@ describe('applyBodyWeightToPlan', () => {
     ];
     applyBodyWeightToPlan({ images: single }, false);
     expect(single[0].tag).toBe(
-      '1girl, long hair, smile, 2::huge breasts, curvy, plump, belly, wide hips, huge ass, thick thighs, long legs, mature female::',
+      '1girl, long hair, smile, 2::large breasts, curvy, plump, belly, wide hips, huge ass, thick thighs, long legs, mature female::',
     );
   });
 
@@ -77,9 +77,14 @@ describe('applyBodyWeightToPlan', () => {
     expect(ensureSuperBody('boy, short hair, smile')).toBe('boy, short hair, smile');
   });
 
+  it('单串里男女都有时不补（无法绑定到具体角色）', () => {
+    expect(ensureSuperBody('1girl, 1boy, smile')).toBe('1girl, 1boy, smile');
+    expect(ensureSuperBody('2girls, 1boy, smile')).toBe('2girls, 1boy, smile');
+  });
+
   it('女性角色缺词时补齐，已有的不重复', () => {
-    expect(ensureSuperBody('girl, huge breasts, smile')).toBe(
-      'girl, huge breasts, smile, curvy, plump, belly, wide hips, huge ass, thick thighs, long legs, mature female',
+    expect(ensureSuperBody('girl, large breasts, smile')).toBe(
+      'girl, large breasts, smile, curvy, plump, belly, wide hips, huge ass, thick thighs, long legs, mature female',
     );
   });
 });

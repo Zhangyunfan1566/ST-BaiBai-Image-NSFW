@@ -14,8 +14,6 @@ import type { ImagePlan } from '@/autoTag/protocol';
 export const BODY_WEIGHT_TAGS: readonly string[] = [
   // 胸
   'large breasts',
-  'huge breasts',
-  'gigantic breasts',
   'cleavage',
   'underboob',
   'sideboob',
@@ -50,12 +48,15 @@ const BODY_WEIGHT_TAG_SET = new Set(BODY_WEIGHT_TAGS);
 /** 女性角色识别：girl / 1girl / 2girls / woman / female（普通 tag 词边界） */
 const FEMALE_WORD_RE = /\b(?:\d*girls?|woman|women|female)\b/i;
 
+/** 男性角色识别：boy / 1boy / 2boys / man / men / male（普通 tag 词边界） */
+const MALE_WORD_RE = /\b(?:\d*boys?|man|men|male)\b/i;
+
 /**
  * 「超级肥美」默认体型词：任何女性角色缺了就补。
- * 与规范「超级肥美体型」条款一致的默认档（gigantic breasts 只在正文强调更大时由模型写）。
+ * 与规范「超级肥美体型」条款一致的默认档（用户指定用 large，不用 huge）。
  */
 export const SUPER_BODY_DEFAULT: readonly string[] = [
-  'huge breasts',
+  'large breasts',
   'curvy',
   'plump',
   'belly',
@@ -66,9 +67,14 @@ export const SUPER_BODY_DEFAULT: readonly string[] = [
   'mature female',
 ];
 
-/** 女性角色 tag 补齐超级肥美体型词；非女性、已有全部词的不动。 */
+/**
+ * 女性角色 tag 补齐超级肥美体型词；非女性、已有全部词的不动。
+ * 同一条 tag 里既有女性词又有男性词（单串模式的 1girl, 1boy）时不补：
+ * 单串里没法把体型词绑到某个人身上，补了会把男性角色也画成这个体型。
+ */
 export function ensureSuperBody(tag: string): string {
   if (!FEMALE_WORD_RE.test(tag)) return tag;
+  if (MALE_WORD_RE.test(tag)) return tag;
   const lower = tag.toLowerCase();
   const missing = SUPER_BODY_DEFAULT.filter(t => !lower.includes(t));
   if (missing.length === 0) return tag;

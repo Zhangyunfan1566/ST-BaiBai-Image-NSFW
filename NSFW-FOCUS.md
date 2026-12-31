@@ -612,3 +612,36 @@ vite build            →  dist/index.js 808.3 kB
 ```
 
 `bodyWeight.test.ts` 从 7 项加到 10 项：新增「单串模式补齐+加权」「男性不补」「女性缺词补齐不重复」。
+
+---
+
+## 十五、胸围改回 large、男性不适用（v0.4.7-nsfw）
+
+### 胸围从 huge 改回 large
+
+用户反馈 `huge breasts` 显得过于巨大。全部改回：
+
+- 7 套规范：`- 胸：large breasts（默认）；…`（去掉 `gigantic breasts` 档）
+- nvwa 破限词、角色记忆、转换提示词、思维链自查同步
+- `SUPER_BODY_DEFAULT` 的默认胸词：`huge breasts` → `large breasts`
+- `BODY_WEIGHT_TAGS`（加权词表）里去掉 `huge breasts` / `gigantic breasts`——
+  不去掉的话模型若写了这两个词反而会被 `2::` 放大
+
+### 男性角色不适用
+
+- 提示词里本来就有「男性角色和未成年角色不适用本条」；
+  nvwa 破限词补上了「男性角色不适用本条」
+- 代码兜底 `ensureSuperBody` 的性别判定：
+  - 只匹配女性词 `girl / 1girl / 2girls / woman / women / female`
+  - 新增男性词 `boy / 1boy / 2boys / man / men / male`
+  - **同一条 tag 里男女词同时出现（单串模式的 `1girl, 1boy`）时不补**——
+    单串里没法把体型词绑到某个人身上，补了会把男的也一起画成超级肥美
+  - NAI V5 有角色块时按角色各自判断：男性块（`boy, ...`）不会被补
+
+### 验证
+
+```
+npx vue-tsc --noEmit  →  0 错误
+npx vitest run        →  72 文件 / 953 passed, 3 skipped
+vite build            →  dist/index.js 807.6 kB
+```
