@@ -84,7 +84,7 @@ const FIELD_PLACEHOLDERS: Record<CharTagField, string> = {
   hair: '如 long black hair',
   eyes: '如 red eyes',
   skin: '如 pale skin(可不填)',
-  body: '如 curvy, large breasts, wide hips, thick thighs',
+  body: '如 petite, small breasts',
   extra: '如 heterochromia(可不填)',
   outfit: '固定着装,可不填',
 };

@@ -20,7 +20,6 @@ import {
 import { resolveTagGenSelection } from '@/autoTag/presetMode';
 import { beginGeneration, clearGeneration, consumeGeneration } from '@/autoTag/generationGate';
 import { autoTagProfile, buildAutoTagMessages, buildPresetWorldInfoScanPrompts } from '@/autoTag/prompt';
-import { applyBodyWeightToPlan } from '@/autoTag/bodyWeight';
 import { rebaseImagePositions, type RebaseReport } from '@/autoTag/rebase';
 import { buildSlotTaskNote } from '@/autoTag/slotPlan';
 import {
@@ -609,8 +608,6 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
       }
       for (const n of tagRes.unknown) unknownNames.add(n);
     }
-    // NAI 体型词权重兜底：模型漏写 2:: 时由插件补上（ComfyUI 不认这语法，不动它）。
-    if (settings.defaultBackend === 'nai') applyBodyWeightToPlan(plan);
     if (unknownNames.size) {
       // 模型认为这是角色、却没给它建档 —— 该角色在图里将完全没有外貌。
       // 这是漏建档唯一的确定性信号,藏进控制台等于没有,必须让用户看见。

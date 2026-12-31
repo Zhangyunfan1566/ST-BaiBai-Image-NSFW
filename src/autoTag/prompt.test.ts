@@ -15,8 +15,6 @@ import {
   BUILTIN_NAI_CINEMATIC_ID,
   BUILTIN_NAI_NSFW_ID,
   BUILTIN_NAI_PROMPT_SETS,
-  DEFAULT_COMFY_SPEC,
-  DEFAULT_NAI_SPEC,
   DEFAULT_NAI_V5_SPEC,
   DEFAULT_NAI_V5_THINKING,
   newComfyPromptSet,
@@ -815,31 +813,6 @@ describe('auto tag prompt', () => {
     expect(messages.some(m => m.content.includes('长期不变的身体特征'))).toBe(true);
   });
 
-  it('asks the character profile to record detailed body type and honor the voluptuous keywords', async () => {
-    const options: AutoTagSettings = {
-      enabled: true,
-      contextMessages: 2,
-      minImages: 0,
-      maxImages: 2,
-      retryCount: 1,
-      autoGenerate: true,
-      prompts: prompts(),
-    };
-    const messages = await buildAutoTagMessages(context(), 1, options, null);
-    const all = messages.map(m => m.content).join('\n');
-
-    // body 字段不能只写 petite/tall/slim，要按胸/腰腹/臀/腿/成熟度写细
-    expect(all).toContain('body（体型）要写细');
-    expect(all).toContain('large breasts / huge breasts / medium breasts / small breasts');
-    expect(all).toContain('wide hips / huge ass');
-    expect(all).toContain('thick thighs / long legs');
-    expect(all).toContain('mature female');
-    // 关键词触发：正文出现这些词时 body 必须按丰满体型记
-    expect(all).toContain('**关键词触发（仅女性角色）**');
-    expect(all).toContain('body 必须按丰满体型记录');
-    expect(all).toContain('不得留空，也不得只写 slim、petite');
-  });
-
   it('keeps first-appearance profiling enabled when BaiBai Book memory exists', async () => {
     const options: AutoTagSettings = {
       enabled: true,
@@ -1111,76 +1084,6 @@ describe('自然语言条件段 expandNlSections', () => {
     ];
     for (const text of texts) {
       expect(expandNlSections(text, nlOn)).not.toMatch(/\{\{[#^/]nl\}\}/);
-    }
-  });
-
-  it('丰满体型关键词条款覆盖全部规范与思维链', () => {
-    // 漫画(MOSS)规范走自然语言 caption，不写 danbooru 标签，不在本条款适用范围。
-    const illustrationComfy = BUILTIN_COMFY_PROMPT_SETS.filter(set => set.kind !== 'comic');
-    const specs = [
-      DEFAULT_NAI_V5_SPEC,
-      DEFAULT_COMFY_SPEC,
-      DEFAULT_NAI_SPEC,
-      ...BUILTIN_NAI_PROMPT_SETS.map(set => set.spec),
-      ...illustrationComfy.map(set => set.spec),
-    ];
-    for (const text of specs) {
-      expect(text).toMatch(/丰满体型（关键词触发|Voluptuous body type \(keyword-triggered/);
-    }
-    const thinkings = [
-      DEFAULT_NAI_V5_THINKING,
-      ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking),
-      ...illustrationComfy.map(set => set.thinking),
-    ];
-    for (const text of thinkings) expect(text).toContain('丰满体型：');
-  });
-
-  it('丰满体型条款限定只对女性角色生效，男性/小孩不适用', () => {
-    const illustrationComfy = BUILTIN_COMFY_PROMPT_SETS.filter(set => set.kind !== 'comic');
-    const specs = [
-      DEFAULT_NAI_V5_SPEC,
-      DEFAULT_COMFY_SPEC,
-      DEFAULT_NAI_SPEC,
-      ...BUILTIN_NAI_PROMPT_SETS.map(set => set.spec),
-      ...illustrationComfy.map(set => set.spec),
-    ];
-    for (const text of specs) {
-      expect(text).toMatch(/只对女性角色生效|Female characters only/);
-    }
-    // 中文规范用中文句子，英文规范用英文句子
-    for (const text of [DEFAULT_COMFY_SPEC, DEFAULT_NAI_SPEC, ...illustrationComfy.map(s => s.spec)]) {
-      expect(text).toContain('男性角色（包括小男孩、少年、男童）一律不适用');
-    }
-    for (const text of [DEFAULT_NAI_V5_SPEC, ...BUILTIN_NAI_PROMPT_SETS.map(s => s.spec)]) {
-      expect(text).toContain('never apply this to a male character');
-    }
-    const thinkings = [
-      DEFAULT_NAI_V5_THINKING,
-      ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking),
-      ...illustrationComfy.map(set => set.thinking),
-    ];
-    for (const text of thinkings) expect(text).toContain('男性角色（含小男孩）没有被套用本条');
-  });
-
-  it('NAI 规范把丰满体型词包进 2:: 权重，ComfyUI 不用 NAI 权重语法', () => {
-    const illustrationComfy = BUILTIN_COMFY_PROMPT_SETS.filter(set => set.kind !== 'comic');
-    const naiSpecs = [
-      DEFAULT_NAI_V5_SPEC,
-      DEFAULT_NAI_SPEC,
-      ...BUILTIN_NAI_PROMPT_SETS.map(set => set.spec),
-    ];
-    for (const text of naiSpecs) {
-      expect(text).toContain('2::large breasts');
-      expect(text).toContain('(tag:1.5)');
-      expect(text).toMatch(/NovelAI weighting|NovelAI 权重/);
-    }
-    // ComfyUI 不认 NAI 的 x::tag:: 语法，体重词不能带权重
-    for (const set of illustrationComfy) {
-      expect(set.spec).not.toContain('2::');
-    }
-    // NAI 思维链的自查也核对权重
-    for (const text of [DEFAULT_NAI_V5_THINKING, ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking)]) {
-      expect(text).toContain('2::…::');
     }
   });
 });

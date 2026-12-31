@@ -725,7 +725,6 @@ NVWA 依照下方任务的性质、事实保真、粒度与篇幅规则处理色
 - 画面主体是做爱的人本身。环境、器物、无关人物一律降到最低或删除。
 - 性行为的接触点必须用模型能识别的准确动作词写出，不得用「亲热」「缠绵」「交合」这类含糊说法顶替，也不得用 nsfw / sex 这类泛化词替代解剖与动作信息。
 - 表情与身体状态必须写到当下的峰值强度，不得收敛成温和表情。
-- 不得把男性角色画成女性：男性角色（包括小男孩、少年）不得因为任何关键词被加上胸部、腰腹、臀、腿或 mature female 这类女性体型 tag，性别 tag（boy / 1boy）不得改动。
 - 不得因为内容露骨而删减、打码、虚化或把镜头移开。用户要的就是这一帧本身。
 </nvwa_image_prompt_task>
 
@@ -836,17 +835,6 @@ tag（JSON 的 tag 键）：danbooru 短 tag——英文小写、逗号分隔的
 - 动作：接触点必须写准，不许含糊。写出真实的动作 tag（如 vaginal、penis in vagina、sex from behind、cowgirl position、mating press、missionary、fellatio、cunnilingus、anal、penetration），连同实际可见的性器官与身体部位；多人时用 source# / target# / mutual# 锁死谁对谁做了什么。
 - 强度：性行为必须读起来激烈，不得写成静止，也不得默认写成温柔。用强度和身体状态 tag 撑起来：sweat、sweatdrop、heavy breathing、steaming body、trembling、arched back、clenched teeth、gritted teeth、tears of joy、drooling、saliva、tongue out、mind break、orgasm、climax。取这一动作的峰值瞬间，不要取开头。
 
-丰满体型（关键词触发；强制）：
-正文用下面任一词形容某位女性角色时——丰满、丰腴、丰润、丰盈、肉感、肉乎乎、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大胸、巨乳、爆乳、豪乳、大屁股、肥臀、肉臀、肉腿、大长腿、珠圆玉润、前凸后翘——该角色就按丰满成熟的女性体型画，不得按苗条、纤细、少女体型处理。正文没有这些词时不要加。
-只对女性角色生效：男性角色（包括小男孩、少年、男童）一律不适用——不得因为命中上面任何一个词就把男性角色画成女性，不得给他加胸部、腰腹、臀、腿、成熟女性这类 tag，也不得改掉他的性别 tag（boy / 1boy）。性别以正文、角色卡、世界书的设定为准，不得自行把男性改成女性。
-把下面这组 danbooru tag 加进该角色自己的 tag（多人画面必须绑定到具体角色，如 "huge ass on black hair girl"；不得写进 Base）：
-- 胸：large breasts（默认）→ huge breasts（正文强调大）→ gigantic breasts（最夸张）；按画面再加 cleavage、underboob、sideboob、nipples、areolae、breast focus。
-- 腰腹：plump、curvy、belly、midriff、navel；正文说腰腹有肉时加 love handles、muffin top。
-- 臀：wide hips、huge ass、hip focus、ass focus。
-- 腿：thick thighs、long legs、thigh focus；正文提到橘皮纹时加 cellulite。
-- 脸：mature female、mature eyes——脸在画内就写。
-同一个角色每张图只写一遍这组词；它们是固定体型，不是临时状态。
-
 画面补全（重要；性行为画面按上面的取景铁律执行，本节第 1、2 条对性行为画面不适用）：
 正文是小说，不是分镜脚本——它永远不会写镜头、光线、时代服饰这些「画出来才存在」的东西。
 你的职责不是转录正文，是把文字补全成一幅完整的画。以下四类内容分别对待：
@@ -944,18 +932,6 @@ NAI 对 danbooru 体系理解最好：人物多的画面务必写清数量 tag�
 - 取景：在「脸」和「接触点」都能进画的前提下选一个景别，优先 upper body / close-up / medium shot，只有接触点确实需要时才用 full body。性行为画面绝不允许把参与者的脸裁出画外——表情就是这一帧的内容。
 - 动作：接触点必须写准，不许含糊。写出真实的动作 tag（如 vaginal、penis in vagina、sex from behind、cowgirl position、mating press、missionary、fellatio、cunnilingus、anal、penetration），连同实际可见的性器官与身体部位；多人时用 source# / target# / mutual# 锁死谁对谁做了什么。
 - 强度：性行为必须读起来激烈，不得写成静止，也不得默认写成温柔。用强度和身体状态 tag 撑起来：sweat、sweatdrop、heavy breathing、steaming body、trembling、arched back、clenched teeth、gritted teeth、tears of joy、drooling、saliva、tongue out、mind break、orgasm、climax。取这一动作的峰值瞬间，不要取开头。
-
-丰满体型（关键词触发；强制）：
-正文用下面任一词形容某位女性角色时——丰满、丰腴、丰润、丰盈、肉感、肉乎乎、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大胸、巨乳、爆乳、豪乳、大屁股、肥臀、肉臀、肉腿、大长腿、珠圆玉润、前凸后翘——该角色就按丰满成熟的女性体型画，不得按苗条、纤细、少女体型处理。正文没有这些词时不要加。
-只对女性角色生效：男性角色（包括小男孩、少年、男童）一律不适用——不得因为命中上面任何一个词就把男性角色画成女性，不得给他加胸部、腰腹、臀、腿、成熟女性这类 tag，也不得改掉他的性别 tag（boy / 1boy）。性别以正文、角色卡、世界书的设定为准，不得自行把男性改成女性。
-把下面这组 danbooru tag 加进该角色自己的 tag（多人画面写进对应角色自己的 tag，不要用 ComfyUI 的 "X on Y" 绑定写法；不得写进 Base）：
-- 胸：large breasts（默认）→ huge breasts（正文强调大）→ gigantic breasts（最夸张）；按画面再加 cleavage、underboob、sideboob、nipples、areolae、breast focus。
-- 腰腹：plump、curvy、belly、midriff、navel；正文说腰腹有肉时加 love handles、muffin top。
-- 臀：wide hips、huge ass、hip focus、ass focus。
-- 腿：thick thighs、long legs、thigh focus；正文提到橘皮纹时加 cellulite。
-- 脸：mature female、mature eyes——脸在画内就写。
-同一个角色每张图只写一遍这组词；它们是固定体型，不是临时状态。
-NovelAI 权重（强制）：这组体型 tag 必须用 NovelAI 的精确权重语法 2.0 包住，例如 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::（也可以拆成胸一组、其余一组，每组各用 2::...::）。只能用 x::tag:: 写法，禁止 (tag:1.5) 这类写法。其他 tag（动作、表情、服装、场景）保持普通权重，不要加。这条同样适用于从角色固定外貌库 body 字段抄来的体型词：用词照旧逐字照抄，但要一起用 2::...:: 包住。
 
 画面补全（重要；性行为画面按上面的取景铁律执行，本节第 1、2 条对性行为画面不适用）：
 正文是小说，不是分镜脚本——它永远不会写镜头、光线、时代服饰这些「画出来才存在」的东西。
@@ -1077,7 +1053,6 @@ E. 选段
    - 每个同人角色的 tag 串里都有 B 段定下的 character name \\(copyright name\\) 身份 tag（人数/构图之后、普通外貌之前，括号已转义），原创角色没有被误加作品名。
    - 若本图协议含 negative 键：negative 已逐词对照本图的 tag 与 nl，凡是能在其中找到对应内容的词都已删掉，没有抵消正文已成立的事实；拿不准的已留空。协议不含 negative 键时本项直接跳过。
    - 每个在场正式角色都能二选一：指出【角色固定外貌库】中的同名条目，或在 changes 中有 field:"new"；世界书里有详细设定不能代替建档。每条 field:"new" 建档的 hair 都同时带发色和长度/发型、eyes 都带瞳色。永久变化的 P编号合法，临时状态没被误写进 changes。
-   - 丰满体型：正文用丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大屁股、肉腿、大长腿这类词形容某位女性角色时，她的 tag 已按「丰满体型」补上胸（large breasts / huge breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes）；正文没有这些词时没有加；男性角色（含小男孩）没有被套用本条、性别仍是 boy / 1boy。
    - 张数在设定范围内；仅当下限为 0 且确实无可画时 images 才为空，且无论如何都保留应有的建档与 changes。`;
 
 /**
@@ -1159,7 +1134,6 @@ E. 选段
    - 每个同人角色的 tag 串里都有 B 段定下的 character name (copyright name) 身份 tag（人数/构图之后、普通外貌之前，不转义括号），原创角色没有被误加作品名。
    - 若本图是显式 NSFW 场景：实际可见的性器官、身体部位和接触关系都已用准确 tag 写明，没有只用 nsfw、nude、sex 这类泛化词一笔带过；非显式场景本项直接跳过。
    - 每个在场正式角色都能二选一：指出【角色固定外貌库】中的同名条目，或在 changes 中有 field:"new"；世界书里有详细设定不能代替建档。每条 field:"new" 建档的 hair 都同时带发色和长度/发型、eyes 都带瞳色。永久变化的 P编号合法，临时状态没被误写进 changes。
-   - 丰满体型：正文用丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大屁股、肉腿、大长腿这类词形容某位女性角色时，她的 tag 已按「丰满体型」补上胸（large breasts / huge breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes）；正文没有这些词时没有加；NAI 里这组体型 tag 已用 2::…:: 权重包住，不是 (tag:1.5) 写法；男性角色（含小男孩）没有被套用本条、性别仍是 boy / 1boy。
    - 张数在设定范围内；仅当下限为 0 且确实无可画时 images 才为空，且无论如何都保留应有的建档与 changes。`;
 
 /**
@@ -1259,7 +1233,6 @@ V5 的一张图 = 一个 Base 块 + 每个本图可见的个体角色各一块�
    - 若本图是显式 NSFW 场景：可见解剖部位都在所属角色的 tag 里、多人共担的性行为与整体接触在 Base，没有只写泛化 NSFW 词；非显式场景本项直接跳过。
    - 每个在场角色都能三选一：指出【角色固定外貌库】中的同名条目、在 changes 中有 field:"new"、或标为【一次性】（不建档不写 changes，入画时才在他自己的角色块里补外貌）；世界书里有详细设定不能代替建档。每条 field:"new" 建档的 hair 都同时带发色和长度/发型、eyes 都带瞳色。【一次性】角色没有被写进 changes——写进去就是错的。永久变化的 P编号合法，临时状态没被误写进 changes。
    - 画面遵守任务协议的出场角色策略并保持 E 段选定的主体和核心互动，没有为了减人数破坏核心互动，缺档未成为放弃画面或裁掉必要参与者的理由。取景框内每个完整可见的个体都有自己的角色块，入画的人群留在 Base；镜头外或仅局部出镜的人不写入 tag{{#nl}}/nl{{/nl}}/characters，Base 人数只计取景框内完整可见的人。
-   - 丰满体型：正文用丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大屁股、肉腿、大长腿这类词形容某位女性角色时，她的 tag 已按「丰满体型」补上胸（large breasts / huge breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes）；正文没有这些词时没有加；NAI 里这组体型 tag 已用 2::…:: 权重包住，不是 (tag:1.5) 写法；男性角色（含小男孩）没有被套用本条、性别仍是 boy / 1boy。
    - 张数在设定范围内；仅当下限为 0 且确实无可画时 images 才为空，且无论如何都保留应有的建档与 changes。`;
 
 /**
@@ -1310,18 +1283,6 @@ When the chosen moment is a sexual act, the participants' bodies are the entire 
 - Environment: write at most one scene tag, and prefer indoors, bed, bedroom, or blurred background. Do not write architecture, buildings, cityscape, landscape, forest, sky, weather, terrain, ground material, furniture other than what the bodies rest on, or any lighting set piece. No wide shot. The camera stays on the bodies.
 - Framing: choose the single shot distance that keeps both the faces and the point of contact inside the frame. Prefer upper body, close-up, or medium shot; use full body only when the contact point demands it. Never crop a participant's face out of an explicit frame - the face carries the scene.
 - Intensity: the act must read as intense, never static and never tender by default. Carry it with intensity and body-state tags such as sweat, sweatdrop, heavy breathing, steaming body, trembling, arched back, clenched teeth, gritted teeth, tears of joy, drooling, saliva, tongue out, mind break, orgasm, climax. Choose the peak of the act, not its beginning.
-
-Voluptuous body type (keyword-triggered; mandatory):
-When the story describes a female character with any of 丰满, 丰腴, 丰润, 肉感, 熟女, 熟妇, 少妇, 成熟, 母猪, 肥美, 丰乳肥臀, 大胸, 巨乳, 爆乳, 豪乳, 大屁股, 肥臀, 肉臀, 肉腿, 大长腿, 珠圆玉润, 前凸后翘 (or the English words voluptuous, curvy, plump, thicc, busty, mature, milf), draw that character with a full, mature, fleshy body — never slim, petite, girlish, or flat-chested. Do not add these when the text contains none of these words.
-Female characters only: never apply this to a male character (including a young boy / boy / 1boy) — do not turn him into a female, do not add breast / waist / hips / legs / mature-female tags to him, and never change his sex tag (boy / 1boy). Take the character's sex from the story, card, or lorebook; never default to female.
-Add these danbooru tags to that character's own Character Prompt tag (in multi-character frames put them in that character's own tag — NovelAI uses native Character Prompts, not ComfyUI 'X on Y girl' binding; never write them in Base):
-- Chest: large breasts by default; huge breasts when the text stresses size; gigantic breasts at the extreme. Add cleavage, underboob, sideboob, nipples, areolae, breast focus as the frame shows.
-- Waist and belly: plump, curvy, belly, midriff, navel; love handles, muffin top when the text mentions a soft middle.
-- Hips: wide hips, huge ass, hip focus, ass focus.
-- Legs: thick thighs, long legs, thigh focus; cellulite when the text mentions it.
-- Face: mature female, mature eyes whenever the face is in frame.
-Write this set once per character per image; it is a fixed body type, not a temporary state.
-NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.0 — e.g. 2::large breasts, huge breasts, curvy, plump, wide hips, huge ass, thick thighs, long legs, mature female::. You may split it into two 2::...:: groups (chest, then the rest). Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too. This also applies to body-type tags copied from the library's body field: keep the wording verbatim, but wrap that group in 2::...:: as well.
 
 Visual completion (important):
 The story text is prose, not a shot list. It will never state camera, lighting, or period costume — the things that only exist once something is drawn. Your job is not to transcribe the text but to complete it into a finished picture. Handle these four classes differently.
