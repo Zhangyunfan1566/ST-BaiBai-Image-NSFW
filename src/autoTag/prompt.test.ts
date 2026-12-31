@@ -835,7 +835,7 @@ describe('auto tag prompt', () => {
     expect(all).toContain('thick thighs / long legs');
     expect(all).toContain('mature female');
     // 关键词触发：正文出现这些词时 body 必须按丰满体型记
-    expect(all).toContain('**关键词触发**');
+    expect(all).toContain('**关键词触发（仅女性角色）**');
     expect(all).toContain('body 必须按丰满体型记录');
     expect(all).toContain('不得留空，也不得只写 slim、petite');
   });
@@ -1133,6 +1133,33 @@ describe('自然语言条件段 expandNlSections', () => {
       ...illustrationComfy.map(set => set.thinking),
     ];
     for (const text of thinkings) expect(text).toContain('丰满体型：');
+  });
+
+  it('丰满体型条款限定只对女性角色生效，男性/小孩不适用', () => {
+    const illustrationComfy = BUILTIN_COMFY_PROMPT_SETS.filter(set => set.kind !== 'comic');
+    const specs = [
+      DEFAULT_NAI_V5_SPEC,
+      DEFAULT_COMFY_SPEC,
+      DEFAULT_NAI_SPEC,
+      ...BUILTIN_NAI_PROMPT_SETS.map(set => set.spec),
+      ...illustrationComfy.map(set => set.spec),
+    ];
+    for (const text of specs) {
+      expect(text).toMatch(/只对女性角色生效|Female characters only/);
+    }
+    // 中文规范用中文句子，英文规范用英文句子
+    for (const text of [DEFAULT_COMFY_SPEC, DEFAULT_NAI_SPEC, ...illustrationComfy.map(s => s.spec)]) {
+      expect(text).toContain('男性角色（包括小男孩、少年、男童）一律不适用');
+    }
+    for (const text of [DEFAULT_NAI_V5_SPEC, ...BUILTIN_NAI_PROMPT_SETS.map(s => s.spec)]) {
+      expect(text).toContain('never apply this to a male character');
+    }
+    const thinkings = [
+      DEFAULT_NAI_V5_THINKING,
+      ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking),
+      ...illustrationComfy.map(set => set.thinking),
+    ];
+    for (const text of thinkings) expect(text).toContain('男性角色（含小男孩）没有被套用本条');
   });
 
   it('NAI 规范把丰满体型词包进 2:: 权重，ComfyUI 不用 NAI 权重语法', () => {

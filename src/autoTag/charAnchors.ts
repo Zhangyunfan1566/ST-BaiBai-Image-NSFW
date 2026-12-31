@@ -79,7 +79,7 @@ const CONVERT_SPEC = `你是外貌 tag 转换器。把给出的角色中文外�
 规则:
 1. 只提取固定基础特征;服装、饰品、状态、表情、动作、场景一律不写。
 2. hair 与 eyes 是二次元角色身份锚点：描述里只要出现发色、发型/长度或瞳色线索就必须写入对应字段，不得遗漏或塞进 extra；hair 尽量同时保留颜色和长度/发型，eyes 保留颜色。
-3. 描述里没提的细节不要脑补,对应字段留空字符串。body 例外于「别脑补」:描述里明确提到胸、腰腹、臀、腿、成熟度时,逐项写成 danbooru tag 并用逗号连接;描述用「丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大胸、巨乳、爆乳、豪乳、大屁股、肥臀、肉臀、肉腿、大长腿、珠圆玉润、前凸后翘」等词形容该角色时,body 必须写成丰满体型 tag(large breasts 或按程度 huge breasts / gigantic breasts、curvy / plump、wide hips / huge ass、thick thighs、long legs、mature female),不得留空或只写 slim。
+3. 描述里没提的细节不要脑补,对应字段留空字符串。body 例外于「别脑补」:描述里明确提到胸、腰腹、臀、腿、成熟度时,逐项写成 danbooru tag 并用逗号连接;描述用「丰满、丰腴、肉感、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大胸、巨乳、爆乳、豪乳、大屁股、肥臀、肉臀、肉腿、大长腿、珠圆玉润、前凸后翘」等词形容该角色时,body 必须写成丰满体型 tag(large breasts 或按程度 huge breasts / gigantic breasts、curvy / plump、wide hips / huge ass、thick thighs、long legs、mature female),不得留空或只写 slim。以上女性体型写法只用于女性角色；男性角色（含小男孩、少年）只写男性体型词（tall / slim / muscular 等），不得写胸/臀/腿/成熟女性词，也不得把 male 写成 female。
 4. 只返回一个 JSON 对象:{"角色名":{"sex":"...","hair":"...","eyes":"...","skin":"...","body":"...","extra":"..."}},键与输入的角色名完全一致;不要 Markdown 代码块、不要解释。`;
 
 /** 字段值清洗:换行压成空格、剥 bbi_image 系子标签字面量(防止污染注入格式)。 */
