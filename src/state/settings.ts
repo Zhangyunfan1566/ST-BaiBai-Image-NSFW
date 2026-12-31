@@ -945,7 +945,7 @@ NAI 对 danbooru 体系理解最好：人物多的画面务必写清数量 tag�
 
 丰满体型（关键词触发；强制）：
 正文用下面任一词形容某位女性角色时——丰满、丰腴、丰润、丰盈、肉感、肉乎乎、熟女、熟妇、少妇、成熟、母猪、肥美、丰乳肥臀、大胸、巨乳、爆乳、豪乳、大屁股、肥臀、肉臀、肉腿、大长腿、珠圆玉润、前凸后翘——该角色就按丰满成熟的女性体型画，不得按苗条、纤细、少女体型处理。正文没有这些词时不要加。
-把下面这组 danbooru tag 加进该角色自己的 tag（多人画面必须绑定到具体角色，如 "huge ass on black hair girl"；不得写进 Base）：
+把下面这组 danbooru tag 加进该角色自己的 tag（多人画面写进对应角色自己的 tag，不要用 ComfyUI 的 "X on Y" 绑定写法；不得写进 Base）：
 - 胸：large breasts（默认）→ huge breasts（正文强调大）→ gigantic breasts（最夸张）；按画面再加 cleavage、underboob、sideboob、nipples、areolae、breast focus。
 - 腰腹：plump、curvy、belly、midriff、navel；正文说腰腹有肉时加 love handles、muffin top。
 - 臀：wide hips、huge ass、hip focus、ass focus。
@@ -1310,7 +1310,7 @@ When the chosen moment is a sexual act, the participants' bodies are the entire 
 
 Voluptuous body type (keyword-triggered; mandatory):
 When the story describes a female character with any of 丰满, 丰腴, 丰润, 肉感, 熟女, 熟妇, 少妇, 成熟, 母猪, 肥美, 丰乳肥臀, 大胸, 巨乳, 爆乳, 豪乳, 大屁股, 肥臀, 肉臀, 肉腿, 大长腿, 珠圆玉润, 前凸后翘 (or the English words voluptuous, curvy, plump, thicc, busty, mature, milf), draw that character with a full, mature, fleshy body — never slim, petite, girlish, or flat-chested. Do not add these when the text contains none of these words.
-Add these danbooru tags to that character's own prompt (in a multi-character frame bind them to that character, e.g. huge ass on black hair girl; never write them in Base):
+Add these danbooru tags to that character's own Character Prompt tag (in multi-character frames put them in that character's own tag — NovelAI uses native Character Prompts, not ComfyUI 'X on Y girl' binding; never write them in Base):
 - Chest: large breasts by default; huge breasts when the text stresses size; gigantic breasts at the extreme. Add cleavage, underboob, sideboob, nipples, areolae, breast focus as the frame shows.
 - Waist and belly: plump, curvy, belly, midriff, navel; love handles, muffin top when the text mentions a soft middle.
 - Hips: wide hips, huge ass, hip focus, ass focus.

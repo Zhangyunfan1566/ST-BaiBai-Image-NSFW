@@ -521,3 +521,55 @@ ComfyUI 三套规范不含 `2::`，NAI 四条思维链含 `2::…::` 自查。
 
 —— 词还是照抄，只是外面加了权重壳。这样从档案里带出来的 `large breasts, wide hips,
 thick thighs` 一样会被放大。
+
+---
+
+## 十三、体型权重改成插件兜底（v0.4.5-nsfw）
+
+### 问题
+
+0.4.3 把「写成 `2::...::`」写进了规范，但模型还是经常不照做——
+提示词太长，那条权重指令被稀释了。**不能靠模型自觉。**
+
+### 改法：解析后、写回前，插件自己补权重
+
+新增 `src/autoTag/bodyWeight.ts`，在 runner 解析完 AI 的 JSON、写回正文之前跑一次：
+
+```
+if (settings.defaultBackend === 'nai') applyBodyWeightToPlan(plan);
+```
+
+逻辑：
+
+- 把裸写的体型词（`large breasts`、`wide hips`、`thick thighs` ……）用 `2::...::`
+  包成一组；相邻的多个体型词合成一条 `2::a, b, c::`。
+- **已经带权重的块原样保留**（先用占位符遮蔽再还原），不会二次包裹。
+- 只认整词（trim 后小写比较）：`small breasts` 不在表里，不会被加权。
+- 只改 `images[].tag` 和 `characters[].tag`；`nl`、`negative`、`layout` 不动。
+- **只在 NAI 后端生效**——ComfyUI 不认 `x::tag::` 语法。
+
+体型词表（27 个，与规范里「丰满体型」条款一致）：
+
+```
+large breasts, huge breasts, gigantic breasts, cleavage, underboob, sideboob,
+nipples, areolae, breast focus, plump, curvy, belly, midriff, navel,
+love handles, muffin top, wide hips, huge ass, hip focus, ass focus,
+thick thighs, long legs, thigh focus, cellulite, mature female, mature eyes
+```
+
+### 顺带修了一处措辞
+
+NAI 规范的「丰满体型」条款里，之前照抄了 ComfyUI 的
+`huge ass on black hair girl` 绑定示例——NAI V5 明确禁止这种写法（原生 Character
+Prompts 一人一块）。已改成「写进该角色自己的 Character Prompt tag」。
+
+### 验证
+
+```
+npx vue-tsc --noEmit  →  0 错误
+npx vitest run        →  72 文件 / 949 passed, 3 skipped
+vite build            →  dist/index.js 810.2 kB
+```
+
+新增 `src/autoTag/bodyWeight.test.ts`（7 项）：补权重、分组、已带权重不重复
+包裹、大小写、`small breasts` 不误伤、空串、整份 plan（主 tag + 角色 tag）。
